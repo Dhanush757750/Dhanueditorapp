@@ -23,8 +23,6 @@ body {
     padding: 20px;
 }
 
-/* LIVE DATE AND TIME */
-
 .datetime-box {
     position: fixed;
     top: 20px;
@@ -138,14 +136,6 @@ body {
     margin-bottom: 10px;
 }
 
-.page input {
-    padding: 10px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    max-width: 100%;
-}
-
 /* SITES PAGE */
 
 .sites-page {
@@ -184,7 +174,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 140px;
+    min-height: 145px;
     padding: 18px 10px;
     border: 1px solid #eee;
     border-radius: 12px;
@@ -215,6 +205,15 @@ body {
     text-align: center;
 }
 
+.site-category {
+    grid-column: 1 / -1;
+    color: #4f46e5;
+    font-size: 17px;
+    font-weight: bold;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #eee;
+}
+
 /* BACK BUTTON */
 
 .back-button {
@@ -233,7 +232,7 @@ body {
     background: #3730a3;
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
 @media (max-width: 520px) {
     body {
@@ -319,105 +318,223 @@ body {
     <h1>My Websites</h1>
 
     <p class="sites-description">
-        Click on any logo to open the website
+        Click on any website logo to open the website
     </p>
 
     <div class="sites-grid">
 
+        <div class="site-category">Saveetha LMS Portals</div>
+
+        <!-- LMS AI -->
+
+        <a href="https://lms2.ai.saveetha.in/login/index.php"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
+            <img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg"
+                 alt="SEC Moodle Logo"
+                 onerror="this.src='https://moodle.org/favicon.ico'">
+
+            <span>LMS - AI Department</span>
+
+        </a>
+
+        <!-- LMS CSE -->
+
+        <a href="https://lms2.cse.saveetha.in/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
+            <img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg"
+                 alt="SEC Moodle Logo"
+                 onerror="this.src='https://moodle.org/favicon.ico'">
+
+            <span>LMS - CSE Department</span>
+
+        </a>
+
+        <div class="site-category">Popular Websites</div>
+
         <!-- GOOGLE -->
-        <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://www.google.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://www.google.com/favicon.ico" alt="Google">
             <span>Google</span>
+
         </a>
 
         <!-- YOUTUBE -->
-        <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://www.youtube.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://www.youtube.com/favicon.ico" alt="YouTube">
             <span>YouTube</span>
+
         </a>
 
         <!-- CHATGPT -->
-        <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://chatgpt.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://chatgpt.com/favicon.ico" alt="ChatGPT">
             <span>ChatGPT</span>
+
         </a>
 
         <!-- GITHUB -->
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://github.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://github.com/favicon.ico" alt="GitHub">
             <span>GitHub</span>
+
         </a>
 
         <!-- LINKEDIN -->
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://www.linkedin.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://www.linkedin.com/favicon.ico" alt="LinkedIn">
             <span>LinkedIn</span>
+
         </a>
 
         <!-- HUGGING FACE -->
-        <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://huggingface.co"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://huggingface.co/favicon.ico" alt="Hugging Face">
             <span>Hugging Face</span>
+
         </a>
 
         <!-- GOOGLE DRIVE -->
-        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://drive.google.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://drive.google.com/favicon.ico" alt="Google Drive">
             <span>Google Drive</span>
+
         </a>
 
         <!-- GMAIL -->
-        <a href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://mail.google.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://mail.google.com/favicon.ico" alt="Gmail">
             <span>Gmail</span>
+
         </a>
 
         <!-- STACK OVERFLOW -->
-        <a href="https://stackoverflow.com" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://stackoverflow.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://stackoverflow.com/favicon.ico" alt="Stack Overflow">
             <span>Stack Overflow</span>
+
         </a>
 
         <!-- W3SCHOOLS -->
-        <a href="https://www.w3schools.com" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://www.w3schools.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://www.w3schools.com/favicon.ico" alt="W3Schools">
             <span>W3Schools</span>
+
         </a>
 
         <!-- CANVA -->
-        <a href="https://www.canva.com" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://www.canva.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://www.canva.com/favicon.ico" alt="Canva">
             <span>Canva</span>
+
         </a>
 
         <!-- GOOGLE COLAB -->
-        <a href="https://colab.research.google.com" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://colab.research.google.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://colab.research.google.com/favicon.ico" alt="Google Colab">
             <span>Google Colab</span>
+
         </a>
 
         <!-- GEEKSFORGEEKS -->
-        <a href="https://www.geeksforgeeks.org" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://www.geeksforgeeks.org"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://www.geeksforgeeks.org/favicon.ico" alt="GeeksforGeeks">
             <span>GeeksforGeeks</span>
+
         </a>
 
         <!-- LEETCODE -->
-        <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://leetcode.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://leetcode.com/favicon.ico" alt="LeetCode">
             <span>LeetCode</span>
-        </a>
 
-        <!-- GFG PRACTICE -->
-        <a href="https://practice.geeksforgeeks.org" target="_blank" rel="noopener noreferrer" class="site-card">
-            <img src="https://www.geeksforgeeks.org/favicon.ico" alt="GFG Practice">
-            <span>GFG Practice</span>
         </a>
 
         <!-- NOTION -->
-        <a href="https://www.notion.so" target="_blank" rel="noopener noreferrer" class="site-card">
+
+        <a href="https://www.notion.so"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="site-card">
+
             <img src="https://www.notion.so/favicon.ico" alt="Notion">
             <span>Notion</span>
+
         </a>
 
     </div>
