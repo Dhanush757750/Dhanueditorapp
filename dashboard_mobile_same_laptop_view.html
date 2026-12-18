@@ -23,19 +23,20 @@ body {
     padding: 20px;
 }
 
-/* Live date and time in the top-right corner */
+/* LIVE DATE AND TIME */
+
 .datetime-box {
     position: fixed;
     top: 20px;
     right: 20px;
     min-width: 210px;
     padding: 12px 16px;
-    background: rgba(255, 255, 255, 0.17);
+    background: rgba(255,255,255,0.17);
     color: white;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255,255,255,0.4);
     border-radius: 12px;
     text-align: right;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
     backdrop-filter: blur(10px);
     z-index: 1000;
 }
@@ -58,13 +59,15 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
+/* MAIN MENU */
+
 .menu-card {
     width: 350px;
     max-width: 100%;
     background: white;
     border-radius: 17px;
     overflow: hidden;
-    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.22);
 }
 
 .menu-header {
@@ -112,6 +115,8 @@ body {
     font-size: 18px;
 }
 
+/* GENERAL PAGES */
+
 .page {
     display: none;
     width: 500px;
@@ -119,7 +124,7 @@ body {
     background: white;
     padding: 30px;
     border-radius: 17px;
-    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.22);
 }
 
 .page h1 {
@@ -141,15 +146,85 @@ body {
     max-width: 100%;
 }
 
+/* SITES PAGE */
+
+.sites-page {
+    display: none;
+    width: 850px;
+    max-width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 17px;
+    box-shadow: 0 18px 35px rgba(0,0,0,0.22);
+}
+
+.sites-page h1 {
+    color: #4f46e5;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.sites-description {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.sites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 20px;
+}
+
+.site-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+    padding: 18px 10px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #333;
+    background: white;
+    transition: 0.3s;
+}
+
+.site-card:hover {
+    transform: translateY(-7px);
+    background: #f1f0ff;
+    border-color: #5146ed;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+.site-card img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.site-card span {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* BACK BUTTON */
+
 .back-button {
     display: inline-block;
-    margin-top: 20px;
+    margin-top: 25px;
     padding: 10px 18px;
     background: #4f46e5;
     color: white;
     border: none;
     border-radius: 7px;
-    text-decoration: none;
     cursor: pointer;
     font-size: 14px;
 }
@@ -157,6 +232,8 @@ body {
 .back-button:hover {
     background: #3730a3;
 }
+
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 520px) {
     body {
@@ -174,6 +251,15 @@ body {
     .datetime-time {
         font-size: 18px;
     }
+
+    .sites-page {
+        padding: 20px;
+    }
+
+    .sites-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
 }
 </style>
 </head>
@@ -181,46 +267,173 @@ body {
 <body>
 
 <!-- LIVE DATE AND TIME -->
+
 <div class="datetime-box">
     <div class="datetime-day" id="liveDay">Loading day...</div>
     <div class="datetime-date" id="liveDate">Loading date...</div>
     <div class="datetime-time" id="liveTime">Loading time...</div>
 </div>
 
-<!-- MENU -->
-<div class="menu-card" id="menu">
-    <div class="menu-header">Menu</div>
+<!-- MAIN MENU -->
 
-    <a href="home.html" class="menu-item" onclick="showPage('home')">
+<div class="menu-card" id="menu">
+
+    <div class="menu-header">Student Portal Menu</div>
+
+    <a href="home.html" class="menu-item">
         <span class="menu-icon">🏠</span>
         <span>Home</span>
     </a>
 
-    <a href="income.html" class="menu-item" onclick="showPage('profile')">
+    <a href="income.html" class="menu-item">
         <span class="menu-icon">👤</span>
         <span>Income</span>
     </a>
 
-    <a href="task.html" class="menu-item" onclick="showPage('notification')">
+    <a href="task.html" class="menu-item">
         <span class="menu-icon">⚠️</span>
         <span>Tasks</span>
     </a>
 
-    <a href="calender.html" class="menu-item" onclick="showPage('calendar')">
+    <a href="calender.html" class="menu-item">
         <span class="menu-icon">▦</span>
         <span>Activity Calendar</span>
     </a>
 
-    <a href="index.html" class="menu-item" onclick="showPage('logout')">
+    <a href="#" class="menu-item" onclick="showSites(event)">
+        <span class="menu-icon">🌐</span>
+        <span>Sites</span>
+    </a>
+
+    <a href="index.html" class="menu-item">
         <span class="menu-icon">⇥</span>
         <span>Logout</span>
     </a>
+
 </div>
 
+<!-- SITES PAGE -->
+
+<div class="sites-page" id="sites">
+
+    <h1>My Websites</h1>
+
+    <p class="sites-description">
+        Click on any logo to open the website
+    </p>
+
+    <div class="sites-grid">
+
+        <!-- GOOGLE -->
+        <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://www.google.com/favicon.ico" alt="Google">
+            <span>Google</span>
+        </a>
+
+        <!-- YOUTUBE -->
+        <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://www.youtube.com/favicon.ico" alt="YouTube">
+            <span>YouTube</span>
+        </a>
+
+        <!-- CHATGPT -->
+        <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://chatgpt.com/favicon.ico" alt="ChatGPT">
+            <span>ChatGPT</span>
+        </a>
+
+        <!-- GITHUB -->
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://github.com/favicon.ico" alt="GitHub">
+            <span>GitHub</span>
+        </a>
+
+        <!-- LINKEDIN -->
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://www.linkedin.com/favicon.ico" alt="LinkedIn">
+            <span>LinkedIn</span>
+        </a>
+
+        <!-- HUGGING FACE -->
+        <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://huggingface.co/favicon.ico" alt="Hugging Face">
+            <span>Hugging Face</span>
+        </a>
+
+        <!-- GOOGLE DRIVE -->
+        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://drive.google.com/favicon.ico" alt="Google Drive">
+            <span>Google Drive</span>
+        </a>
+
+        <!-- GMAIL -->
+        <a href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://mail.google.com/favicon.ico" alt="Gmail">
+            <span>Gmail</span>
+        </a>
+
+        <!-- STACK OVERFLOW -->
+        <a href="https://stackoverflow.com" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://stackoverflow.com/favicon.ico" alt="Stack Overflow">
+            <span>Stack Overflow</span>
+        </a>
+
+        <!-- W3SCHOOLS -->
+        <a href="https://www.w3schools.com" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://www.w3schools.com/favicon.ico" alt="W3Schools">
+            <span>W3Schools</span>
+        </a>
+
+        <!-- CANVA -->
+        <a href="https://www.canva.com" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://www.canva.com/favicon.ico" alt="Canva">
+            <span>Canva</span>
+        </a>
+
+        <!-- GOOGLE COLAB -->
+        <a href="https://colab.research.google.com" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://colab.research.google.com/favicon.ico" alt="Google Colab">
+            <span>Google Colab</span>
+        </a>
+
+        <!-- GEEKSFORGEEKS -->
+        <a href="https://www.geeksforgeeks.org" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://www.geeksforgeeks.org/favicon.ico" alt="GeeksforGeeks">
+            <span>GeeksforGeeks</span>
+        </a>
+
+        <!-- LEETCODE -->
+        <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://leetcode.com/favicon.ico" alt="LeetCode">
+            <span>LeetCode</span>
+        </a>
+
+        <!-- GFG PRACTICE -->
+        <a href="https://practice.geeksforgeeks.org" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://www.geeksforgeeks.org/favicon.ico" alt="GFG Practice">
+            <span>GFG Practice</span>
+        </a>
+
+        <!-- NOTION -->
+        <a href="https://www.notion.so" target="_blank" rel="noopener noreferrer" class="site-card">
+            <img src="https://www.notion.so/favicon.ico" alt="Notion">
+            <span>Notion</span>
+        </a>
+
+    </div>
+
+    <button class="back-button" onclick="goBack()">
+        ← Back to Menu
+    </button>
+
+</div>
 
 <script>
-/* Update date and time every second */
+
+/* LIVE DATE AND TIME */
+
 function updateDateTime() {
+
     const now = new Date();
 
     document.getElementById("liveDay").textContent =
@@ -247,28 +460,36 @@ function updateDateTime() {
 updateDateTime();
 setInterval(updateDateTime, 1000);
 
-function showPage(pageId) {
+
+/* OPEN SITES PAGE */
+
+function showSites(event) {
+
+    event.preventDefault();
+
     document.getElementById("menu").style.display = "none";
 
     document.querySelectorAll(".page").forEach(function(page) {
         page.style.display = "none";
     });
 
-    document.getElementById(pageId).style.display = "block";
+    document.getElementById("sites").style.display = "block";
 }
 
+
+/* BACK TO MENU */
+
 function goBack() {
+
     document.querySelectorAll(".page").forEach(function(page) {
         page.style.display = "none";
     });
 
+    document.getElementById("sites").style.display = "none";
+
     document.getElementById("menu").style.display = "block";
 }
 
-document.getElementById("activityDate").addEventListener("change", function() {
-    document.getElementById("selectedDate").textContent =
-        this.value ? "Selected date: " + this.value : "";
-});
 </script>
 
 </body>
