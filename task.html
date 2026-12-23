@@ -11,7 +11,9 @@
 body{min-height:100vh;padding:85px 15px 35px;display:flex;justify-content:center;align-items:flex-start;background:linear-gradient(-45deg,#667eea,#764ba2,#a18cd1,#6a5acd);background-size:400% 400%;animation:gradientMove 12s ease infinite;color:#292344}
 @keyframes gradientMove{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
 .datetime-box{position:fixed;top:20px;right:20px;min-width:210px;padding:12px 16px;background:rgba(255,255,255,.17);color:white;border:1px solid rgba(255,255,255,.4);border-radius:12px;text-align:right;box-shadow:0 8px 20px rgba(0,0,0,.15);backdrop-filter:blur(10px);z-index:1000}
-.datetime-day{font-size:13px;font-weight:bold}.datetime-date{margin-top:5px;font-size:12px}.datetime-time{margin-top:6px;font-size:21px;font-weight:bold;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.datetime-day{font-size:13px;font-weight:bold}
+.datetime-date{margin-top:5px;font-size:12px}
+.datetime-time{margin-top:6px;font-size:21px;font-weight:bold;letter-spacing:1px;font-variant-numeric:tabular-nums}
 .back-btn{position:fixed;top:20px;left:20px;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;color:white;background:linear-gradient(135deg,#55369b,#8b5bd3);border:1px solid rgba(255,255,255,.4);border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;box-shadow:0 5px 16px rgba(35,15,80,.25);z-index:1000}
 .tasks-card{width:100%;max-width:700px;padding:28px;background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.7);border-radius:22px;box-shadow:0 20px 55px rgba(35,15,80,.25);animation:slideIn .7s ease both}
 @keyframes slideIn{from{opacity:0;transform:translateY(25px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -26,8 +28,8 @@ body{min-height:100vh;padding:85px 15px 35px;display:flex;justify-content:center
 .progress-label{display:flex;justify-content:space-between;font-size:13px;color:#706987;margin-bottom:8px}
 .progress{width:100%;height:9px;background:#eeeaf7;border-radius:20px;overflow:hidden}
 .progress-fill{width:0%;height:100%;border-radius:20px;background:linear-gradient(90deg,#667eea,#9b59d0);transition:width .45s ease}
-.add-task{display:flex;gap:10px;margin-bottom:18px}
 input,textarea{font-size:14px}
+.add-task{display:flex;gap:10px;margin-bottom:18px}
 .add-task input,.data-form input,.data-form textarea{width:100%;min-width:0;padding:13px 14px;border:1px solid #e0d9f1;border-radius:11px;outline:none}
 .add-task input:focus,.data-form input:focus,.data-form textarea:focus{border-color:#8b5bd3;box-shadow:0 0 0 4px rgba(139,91,211,.12)}
 button{border:none;cursor:pointer;font-weight:bold;transition:transform .25s,box-shadow .25s,background .25s}
@@ -69,6 +71,8 @@ button{border:none;cursor:pointer;font-weight:bold;transition:transform .25s,box
 .lock-actions{display:flex;gap:8px;flex-wrap:wrap}
 .lock-all{background:#fff0f2;color:#c34863;padding:11px 15px;border-radius:10px}
 .lock-status{font-size:13px;color:#6841a8;margin-top:10px;line-height:1.5}
+.recovery-btn{background:#eee7ff;color:#6841a8;padding:11px 14px;border-radius:10px}
+button:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:480px){
 body{padding:78px 10px 18px}
 .back-btn{top:12px;left:10px;padding:10px 14px;font-size:13px}
@@ -78,12 +82,16 @@ body{padding:78px 10px 18px}
 .add-task input{flex-basis:100%}
 .add-btn{width:100%}
 .datetime-box{top:12px;right:10px;min-width:175px;padding:8px 10px}
-.datetime-day{font-size:11px}.datetime-date{font-size:10px}.datetime-time{font-size:16px}
+.datetime-day{font-size:11px}
+.datetime-date{font-size:10px}
+.datetime-time{font-size:16px}
 .data-panel{padding:13px}
 .saved-item{flex-direction:column}
 .saved-actions{width:100%}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 
@@ -98,7 +106,6 @@ body{padding:78px 10px 18px}
 <button type="button" class="back-btn" onclick="goToMenu()">← Back</button>
 
 <main class="tasks-card">
-
 <div class="header">
 <h1>My Tasks</h1>
 <span class="task-count" id="taskCount">0 tasks</span>
@@ -112,7 +119,6 @@ body{padding:78px 10px 18px}
 </div>
 
 <section id="tasksPage">
-
 <div class="progress-area">
 <div class="progress-label">
 <span>Daily progress</span>
@@ -136,13 +142,12 @@ body{padding:78px 10px 18px}
 </section>
 
 <section id="dataPage" class="data-section hidden">
-
 <h2>My Personal Data</h2>
 <p class="section-description">Your passwords, contacts, links and documents are protected by one master password.</p>
 
 <div class="lock-panel">
 <h3>🔐 Personal Data Vault</h3>
-<div class="notice">Unlock your vault to access all saved data. All records and uploaded documents are encrypted. Remember your master password; it cannot be recovered if lost.</div>
+<div class="notice">Your personal records and documents are encrypted. Keep your recovery key private and save a secure backup.</div>
 
 <div id="vaultSetup" class="data-form">
 <input type="password" id="masterPassword" placeholder="Create master password (minimum 8 characters)" minlength="8" autocomplete="new-password">
@@ -153,6 +158,16 @@ body{padding:78px 10px 18px}
 <div id="vaultUnlock" class="data-form hidden">
 <input type="password" id="unlockPassword" placeholder="Enter master password" autocomplete="current-password">
 <button type="button" class="primary-btn" onclick="unlockVault()">Unlock All Data</button>
+<button type="button" class="recovery-btn" onclick="showRecovery()">Forgot Password?</button>
+</div>
+
+<div id="forgotPasswordPanel" class="data-form hidden">
+<p class="section-description">Enter your recovery key and choose a new master password.</p>
+<input type="password" id="recoveryKeyInput" placeholder="Enter recovery key">
+<input type="password" id="newMasterPassword" placeholder="New master password (minimum 8 characters)">
+<input type="password" id="confirmNewMasterPassword" placeholder="Confirm new master password">
+<button type="button" class="primary-btn" onclick="recoverVault()">Recover & Set New Password</button>
+<button type="button" class="recovery-btn" onclick="cancelRecovery()">Cancel</button>
 </div>
 
 <div id="vaultContentControls" class="hidden">
@@ -211,46 +226,39 @@ body{padding:78px 10px 18px}
 
 <div class="footer">Your personal data is encrypted and stored in this browser.</div>
 </div>
-
 </section>
 </main>
 
 <script>
-/* EXISTING TASK STORAGE KEY - PRESERVED */
-const STORAGE_KEY = "purpleMyTasksList";
+const STORAGE_KEY="purpleMyTasksList";
+const VAULT_KEY="purplePasswordVault_v2";
+const OLD_CONTACTS_KEY="purpleSavedContacts_v1";
+const OLD_LINKS_KEY="purpleSavedLinks_v1";
+const RECOVERY_KEY="DHANU@7@7@2@";
+const RESET_MARKER="purpleFreshVaultReset_DHANU_20261223_v1";
+const DB_NAME="PurpleTasksDocumentDB";
+const DB_VERSION=1;
+const FILE_STORE="documents";
 
-/* NEW VAULT STORAGE */
-const VAULT_KEY = "purplePasswordVault_v2";
-const OLD_VAULT_KEY = "purplePasswordVault_v1";
-const OLD_CONTACTS_KEY = "purpleSavedContacts_v1";
-const OLD_LINKS_KEY = "purpleSavedLinks_v1";
-
-const DB_NAME = "PurpleTasksDocumentDB";
-const DB_VERSION = 1;
-const FILE_STORE = "documents";
-
-const defaultTasks = [
+const defaultTasks=[
 {id:1,text:"Complete DBMS assignment",completed:false},
 {id:2,text:"Study for CIA exam",completed:false},
 {id:3,text:"Work on project report",completed:false}
 ];
 
-let tasks = [];
-let vaultKey = null;
-let vaultData = {passwords:[],contacts:[],links:[]};
-let vaultBusy = false;
+let tasks=[];
+let vaultKey=null;
+let vaultData={passwords:[],contacts:[],links:[]};
+let vaultBusy=false;
 
-try {
-const saved = localStorage.getItem(STORAGE_KEY);
-tasks = saved === null ? defaultTasks : JSON.parse(saved);
-if (!Array.isArray(tasks)) tasks = defaultTasks;
-} catch {
-tasks = defaultTasks;
-}
+try{
+const saved=localStorage.getItem(STORAGE_KEY);
+tasks=saved===null?defaultTasks:JSON.parse(saved);
+if(!Array.isArray(tasks))tasks=defaultTasks;
+}catch{tasks=defaultTasks;}
 
-/* DATE AND TIME */
 function updateDateTime(){
-const now = new Date();
+const now=new Date();
 document.getElementById("liveDay").textContent=now.toLocaleDateString("en-IN",{weekday:"long"});
 document.getElementById("liveDate").textContent=now.toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
 document.getElementById("liveTime").textContent=now.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
@@ -269,10 +277,9 @@ document.getElementById("tasksPage").classList.toggle("hidden",isData);
 document.getElementById("dataPage").classList.toggle("hidden",!isData);
 document.getElementById("openTasksBtn").classList.toggle("active",!isData);
 document.getElementById("openDataBtn").classList.toggle("active",isData);
-if(isData) updateVaultDisplay();
+if(isData)updateVaultDisplay();
 }
 
-/* TASKS */
 function saveTasks(){
 try{localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks));}
 catch{alert("Unable to save tasks in this browser.");}
@@ -343,66 +350,27 @@ renderTasks();
 }
 });
 
-/* CRYPTOGRAPHY */
-function bytesToBase64(bytes){
-let binary="";
-bytes.forEach(b=>binary+=String.fromCharCode(b));
-return btoa(binary);
-}
-function base64ToBytes(value){
-const binary=atob(value);
-return Uint8Array.from(binary,c=>c.charCodeAt(0));
-}
-
-async function deriveKey(password,salt){
-const material=await crypto.subtle.importKey(
-"raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]
-);
-return crypto.subtle.deriveKey(
-{name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},
-material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]
-);
-}
-
-async function encryptBytes(bytes,key){
-const iv=crypto.getRandomValues(new Uint8Array(12));
-const encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,bytes);
-return {iv:bytesToBase64(iv),data:bytesToBase64(new Uint8Array(encrypted))};
-}
-
-async function decryptBytes(record,key){
-return new Uint8Array(await crypto.subtle.decrypt(
-{name:"AES-GCM",iv:base64ToBytes(record.iv)},
-key,base64ToBytes(record.data)
-));
-}
-
-async function encryptJSON(data,key){
-const bytes=new TextEncoder().encode(JSON.stringify(data));
-return encryptBytes(bytes,key);
-}
-
-async function decryptJSON(record,key){
-const bytes=await decryptBytes(record,key);
-return JSON.parse(new TextDecoder().decode(bytes));
-}
-
-function makeId(){
-return Date.now().toString(36)+Math.random().toString(36).slice(2);
-}
-
 /* DATABASE */
 function openDB(){
 return new Promise((resolve,reject)=>{
 const request=indexedDB.open(DB_NAME,DB_VERSION);
 request.onupgradeneeded=event=>{
 const db=event.target.result;
-if(!db.objectStoreNames.contains(FILE_STORE)){
-db.createObjectStore(FILE_STORE,{keyPath:"id"});
-}
+if(!db.objectStoreNames.contains(FILE_STORE))db.createObjectStore(FILE_STORE,{keyPath:"id"});
 };
 request.onsuccess=()=>resolve(request.result);
 request.onerror=()=>reject(request.error);
+});
+}
+
+async function clearAllDocuments(){
+const db=await openDB();
+return new Promise((resolve,reject)=>{
+const tx=db.transaction(FILE_STORE,"readwrite");
+tx.objectStore(FILE_STORE).clear();
+tx.oncomplete=()=>{db.close();resolve();};
+tx.onerror=()=>{db.close();reject(tx.error);};
+tx.onabort=()=>{db.close();reject(tx.error||new Error("Reset failed"));};
 });
 }
 
@@ -423,6 +391,7 @@ const tx=db.transaction(FILE_STORE,"readwrite");
 tx.objectStore(FILE_STORE).put(record);
 tx.oncomplete=()=>{db.close();resolve();};
 tx.onerror=()=>{db.close();reject(tx.error);};
+tx.onabort=()=>{db.close();reject(tx.error||new Error("Database transaction aborted"));};
 });
 }
 
@@ -436,35 +405,67 @@ tx.onerror=()=>{db.close();reject(tx.error);};
 });
 }
 
-/* LEGACY DATA MIGRATION */
-function readLegacyArray(key){
-try{
-const value=JSON.parse(localStorage.getItem(key)||"[]");
-return Array.isArray(value)?value:[];
-}catch{return [];}
+/* ONE-TIME FRESH RESET: TASKS ARE NOT TOUCHED */
+async function performFreshReset(){
+if(localStorage.getItem(RESET_MARKER)==="done")return;
+await clearAllDocuments();
+localStorage.removeItem(VAULT_KEY);
+localStorage.removeItem("purplePasswordVault_v1");
+localStorage.removeItem(OLD_CONTACTS_KEY);
+localStorage.removeItem(OLD_LINKS_KEY);
+localStorage.setItem(RESET_MARKER,"done");
 }
 
-async function migrateOldFiles(key){
-const records=await dbGetAll();
-for(const file of records){
-if(file.encrypted)continue;
-if(!(file.blob instanceof Blob))continue;
-const buffer=new Uint8Array(await file.blob.arrayBuffer());
-const encrypted=await encryptBytes(buffer,key);
-await dbPut({
-id:file.id,
-title:file.title||file.fileName,
-fileName:file.fileName||"document",
-fileType:file.fileType||file.blob.type||"application/octet-stream",
-size:file.size||file.blob.size,
-savedAt:file.savedAt||new Date().toISOString(),
-encrypted:true,
-encryptedFile:encrypted
-});
-}
+/* ENCRYPTION */
+function bytesToBase64(bytes){
+let binary="";
+bytes.forEach(b=>binary+=String.fromCharCode(b));
+return btoa(binary);
 }
 
-/* VAULT */
+function base64ToBytes(value){
+const binary=atob(value);
+return Uint8Array.from(binary,c=>c.charCodeAt(0));
+}
+
+async function deriveKey(password,salt){
+const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]);
+return crypto.subtle.deriveKey(
+{name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},
+material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]
+);
+}
+
+async function deriveRecoveryKey(){
+const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(RECOVERY_KEY));
+return crypto.subtle.importKey("raw",hash,{name:"AES-GCM"},false,["encrypt","decrypt"]);
+}
+
+async function encryptBytes(bytes,key){
+const iv=crypto.getRandomValues(new Uint8Array(12));
+const encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,bytes);
+return{iv:bytesToBase64(iv),data:bytesToBase64(new Uint8Array(encrypted))};
+}
+
+async function decryptBytes(record,key){
+return new Uint8Array(await crypto.subtle.decrypt(
+{name:"AES-GCM",iv:base64ToBytes(record.iv)},key,base64ToBytes(record.data)
+));
+}
+
+async function encryptJSON(data,key){
+return encryptBytes(new TextEncoder().encode(JSON.stringify(data)),key);
+}
+
+async function decryptJSON(record,key){
+const bytes=await decryptBytes(record,key);
+return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function makeId(){
+return Date.now().toString(36)+Math.random().toString(36).slice(2);
+}
+
 function getVaultMetadata(){
 try{return JSON.parse(localStorage.getItem(VAULT_KEY)||"null");}
 catch{return null;}
@@ -473,108 +474,84 @@ catch{return null;}
 function updateVaultDisplay(){
 const exists=!!getVaultMetadata();
 const unlocked=!!vaultKey;
-
 document.getElementById("vaultSetup").classList.toggle("hidden",exists);
 document.getElementById("vaultUnlock").classList.toggle("hidden",!exists||unlocked);
+document.getElementById("forgotPasswordPanel").classList.add("hidden");
 document.getElementById("vaultContentControls").classList.toggle("hidden",!unlocked);
 document.getElementById("protectedData").classList.toggle("hidden",!unlocked);
-
 const status=document.getElementById("vaultStatus");
 if(unlocked)status.textContent="🔓 All personal data is unlocked.";
-else if(exists)status.textContent="🔒 All personal data is locked. Enter your master password to unlock.";
-else status.textContent="Create a master password to protect all your personal data.";
+else if(exists)status.textContent="🔒 Vault locked. Unlock or recover your master password.";
+else status.textContent="Create a new master password to protect your fresh personal data.";
+}
+
+async function makeNewVaultMetadata(data,password){
+const salt=crypto.getRandomValues(new Uint8Array(16));
+const passwordKey=await deriveKey(password,salt);
+const rawDataKey=crypto.getRandomValues(new Uint8Array(32));
+const dataKey=await crypto.subtle.importKey("raw",rawDataKey,{name:"AES-GCM"},false,["encrypt","decrypt"]);
+const masterWrap=await encryptBytes(rawDataKey,passwordKey);
+const recoveryKey=await deriveRecoveryKey();
+const recoveryWrap=await encryptBytes(rawDataKey,recoveryKey);
+const payload=await encryptJSON(data,dataKey);
+return{version:3,masterSalt:bytesToBase64(salt),masterWrap,recoveryWrap,payload};
+}
+
+async function unlockV3(metadata,password){
+const passwordKey=await deriveKey(password,base64ToBytes(metadata.masterSalt));
+const rawDataKey=await decryptBytes(metadata.masterWrap,passwordKey);
+const dataKey=await crypto.subtle.importKey("raw",rawDataKey,{name:"AES-GCM"},false,["encrypt","decrypt"]);
+const data=await decryptJSON(metadata.payload,dataKey);
+return{dataKey,data};
 }
 
 async function createVault(){
-if(!window.crypto||!crypto.subtle){
-alert("Secure encryption requires HTTPS or localhost.");
-return;
-}
+if(!window.crypto||!crypto.subtle){alert("Secure encryption requires HTTPS or localhost.");return;}
 const password=document.getElementById("masterPassword").value;
 const confirmPassword=document.getElementById("confirmMasterPassword").value;
 if(password.length<8){alert("Use at least 8 characters for your master password.");return;}
 if(password!==confirmPassword){alert("Master passwords do not match.");return;}
 if(getVaultMetadata()){alert("A vault already exists. Unlock it instead.");return;}
-
 try{
-const salt=crypto.getRandomValues(new Uint8Array(16));
-const key=await deriveKey(password,salt);
-const initial={passwords:[],contacts:[],links:[]};
-const encrypted=await encryptJSON(initial,key);
-localStorage.setItem(VAULT_KEY,JSON.stringify({
-salt:bytesToBase64(salt),
-encrypted
-}));
-vaultKey=key;
-vaultData=initial;
+const metadata=await makeNewVaultMetadata({passwords:[],contacts:[],links:[]},password);
+localStorage.setItem(VAULT_KEY,JSON.stringify(metadata));
+const result=await unlockV3(metadata,password);
+vaultKey=result.dataKey;
+vaultData=result.data;
 document.getElementById("masterPassword").value="";
 document.getElementById("confirmMasterPassword").value="";
 updateVaultDisplay();
-renderAllData();
-alert("Your personal data vault has been created.");
+await renderAllData();
+alert("Fresh vault created successfully.");
 }catch(error){
+console.error(error);
 vaultKey=null;
-alert("Unable to create the vault.");
+alert("Unable to create the vault. Please try again.");
 }
 }
 
 async function unlockVault(){
 if(vaultBusy)return;
 vaultBusy=true;
-const button=document.querySelector("#vaultUnlock button");
+const button=document.querySelector("#vaultUnlock .primary-btn");
 button.disabled=true;
 button.textContent="Unlocking...";
-
 try{
-if(!window.crypto||!crypto.subtle)throw new Error("Secure encryption unavailable.");
 const metadata=getVaultMetadata();
-if(!metadata)throw new Error("Vault not found.");
-
-const key=await deriveKey(
-document.getElementById("unlockPassword").value,
-base64ToBytes(metadata.salt)
-);
-let data=await decryptJSON(metadata.encrypted,key);
-
-/* Support old password-only vault format */
-if(Array.isArray(data)){
-data={passwords:data,contacts:[],links:[]};
-}
-
-/* Import older unencrypted contact and link records */
-if(!data.contacts)data.contacts=[];
-if(!data.links)data.links=[];
-if(!data.passwords)data.passwords=[];
-
-const oldContacts=readLegacyArray(OLD_CONTACTS_KEY);
-const oldLinks=readLegacyArray(OLD_LINKS_KEY);
-
-if(oldContacts.length){
-data.contacts.push(...oldContacts);
-}
-if(oldLinks.length){
-data.links.push(...oldLinks);
-}
-
-/* Encrypt old uploaded documents before opening the vault */
-await migrateOldFiles(key);
-
-vaultKey=key;
-vaultData=data;
-
-if(oldContacts.length||oldLinks.length){
-await saveVault();
-localStorage.removeItem(OLD_CONTACTS_KEY);
-localStorage.removeItem(OLD_LINKS_KEY);
-}
-
+if(!metadata||metadata.version!==3)throw new Error("Vault not found.");
+const password=document.getElementById("unlockPassword").value;
+if(!password)throw new Error("Enter your master password.");
+const result=await unlockV3(metadata,password);
+vaultKey=result.dataKey;
+vaultData=result.data;
 document.getElementById("unlockPassword").value="";
 updateVaultDisplay();
 await renderAllData();
 }catch(error){
+console.error(error);
 vaultKey=null;
 vaultData={passwords:[],contacts:[],links:[]};
-alert("Incorrect master password or vault data could not be decrypted. Existing data has not been intentionally deleted.");
+alert("Incorrect master password or vault data could not be decrypted.");
 }finally{
 vaultBusy=false;
 button.disabled=false;
@@ -582,26 +559,81 @@ button.textContent="Unlock All Data";
 }
 }
 
+function showRecovery(){
+document.getElementById("vaultUnlock").classList.add("hidden");
+document.getElementById("forgotPasswordPanel").classList.remove("hidden");
+document.getElementById("vaultStatus").textContent="Enter your recovery key and create a new master password.";
+}
+
+function cancelRecovery(){
+document.getElementById("forgotPasswordPanel").classList.add("hidden");
+document.getElementById("vaultUnlock").classList.remove("hidden");
+["recoveryKeyInput","newMasterPassword","confirmNewMasterPassword"].forEach(id=>document.getElementById(id).value="");
+updateVaultDisplay();
+}
+
+async function recoverVault(){
+if(vaultBusy)return;
+const recoveryInput=document.getElementById("recoveryKeyInput").value;
+const newPassword=document.getElementById("newMasterPassword").value;
+const confirmPassword=document.getElementById("confirmNewMasterPassword").value;
+if(recoveryInput!==RECOVERY_KEY){alert("Incorrect recovery key.");return;}
+if(newPassword.length<8){alert("New master password must contain at least 8 characters.");return;}
+if(newPassword!==confirmPassword){alert("New passwords do not match.");return;}
+vaultBusy=true;
+const button=document.querySelector("#forgotPasswordPanel .primary-btn");
+button.disabled=true;
+button.textContent="Recovering...";
+try{
+const metadata=getVaultMetadata();
+if(!metadata||metadata.version!==3||!metadata.recoveryWrap)throw new Error("Recovery information unavailable.");
+const recoveryCryptoKey=await deriveRecoveryKey();
+const rawDataKey=await decryptBytes(metadata.recoveryWrap,recoveryCryptoKey);
+const dataKey=await crypto.subtle.importKey("raw",rawDataKey,{name:"AES-GCM"},false,["encrypt","decrypt"]);
+const recoveredData=await decryptJSON(metadata.payload,dataKey);
+const newSalt=crypto.getRandomValues(new Uint8Array(16));
+const newPasswordKey=await deriveKey(newPassword,newSalt);
+const newMasterWrap=await encryptBytes(rawDataKey,newPasswordKey);
+const updatedMetadata={
+version:3,
+masterSalt:bytesToBase64(newSalt),
+masterWrap:newMasterWrap,
+recoveryWrap:metadata.recoveryWrap,
+payload:metadata.payload
+};
+localStorage.setItem(VAULT_KEY,JSON.stringify(updatedMetadata));
+vaultKey=dataKey;
+vaultData=recoveredData;
+["recoveryKeyInput","newMasterPassword","confirmNewMasterPassword"].forEach(id=>document.getElementById(id).value="");
+document.getElementById("forgotPasswordPanel").classList.add("hidden");
+updateVaultDisplay();
+await renderAllData();
+alert("Recovery successful! Your new master password is active.");
+}catch(error){
+console.error(error);
+alert("Recovery failed. Check your recovery key or vault data.");
+}finally{
+vaultBusy=false;
+button.disabled=false;
+button.textContent="Recover & Set New Password";
+}
+}
+
 async function saveVault(){
 if(!vaultKey)throw new Error("Vault is locked.");
 const metadata=getVaultMetadata();
-if(!metadata)throw new Error("Vault metadata is missing.");
-metadata.encrypted=await encryptJSON(vaultData,vaultKey);
+if(!metadata||metadata.version!==3)throw new Error("Vault metadata is missing.");
+metadata.payload=await encryptJSON(vaultData,vaultKey);
 localStorage.setItem(VAULT_KEY,JSON.stringify(metadata));
 }
 
 function lockVault(){
 vaultKey=null;
 vaultData={passwords:[],contacts:[],links:[]};
-document.getElementById("passwordList").innerHTML="";
-document.getElementById("contactList").innerHTML="";
-document.getElementById("linkList").innerHTML="";
-document.getElementById("fileList").innerHTML="";
+["passwordList","contactList","linkList","fileList"].forEach(id=>document.getElementById(id).innerHTML="");
 document.getElementById("fileStatus").textContent="";
-document.getElementById("passwordForm").reset();
-document.getElementById("contactForm").reset();
-document.getElementById("linkForm").reset();
-document.getElementById("fileForm").reset();
+["passwordForm","contactForm","linkForm","fileForm"].forEach(id=>document.getElementById(id).reset());
+["recoveryKeyInput","newMasterPassword","confirmNewMasterPassword"].forEach(id=>document.getElementById(id).value="");
 updateVaultDisplay();
 }
 
@@ -632,10 +664,7 @@ catch{vaultData.passwords.pop();alert("Unable to save encrypted password.");}
 function renderPasswords(){
 const list=document.getElementById("passwordList");
 list.innerHTML="";
-if(!vaultData.passwords.length){
-list.innerHTML='<div class="empty-small">No passwords saved yet.</div>';
-return;
-}
+if(!vaultData.passwords.length){list.innerHTML='<div class="empty-small">No passwords saved yet.</div>';return;}
 vaultData.passwords.forEach(record=>{
 const item=document.createElement("div");
 item.className="saved-item";
@@ -698,10 +727,7 @@ catch{vaultData.contacts.pop();alert("Unable to save contact.");}
 function renderContacts(){
 const list=document.getElementById("contactList");
 list.innerHTML="";
-if(!vaultData.contacts.length){
-list.innerHTML='<div class="empty-small">No contacts saved yet.</div>';
-return;
-}
+if(!vaultData.contacts.length){list.innerHTML='<div class="empty-small">No contacts saved yet.</div>';return;}
 vaultData.contacts.forEach(contact=>{
 const item=document.createElement("div");
 item.className="saved-item";
@@ -743,10 +769,7 @@ catch{vaultData.links.pop();alert("Unable to save link.");}
 function renderLinks(){
 const list=document.getElementById("linkList");
 list.innerHTML="";
-if(!vaultData.links.length){
-list.innerHTML='<div class="empty-small">No links saved yet.</div>';
-return;
-}
+if(!vaultData.links.length){list.innerHTML='<div class="empty-small">No links saved yet.</div>';return;}
 vaultData.links.forEach(link=>{
 const item=document.createElement("div");
 item.className="saved-item";
@@ -782,7 +805,7 @@ list.appendChild(item);
 });
 }
 
-/* ENCRYPTED DOCUMENTS */
+/* DOCUMENTS */
 document.getElementById("fileForm").addEventListener("submit",async e=>{
 e.preventDefault();
 if(!vaultKey)return;
@@ -807,6 +830,7 @@ e.target.reset();
 status.textContent="Document encrypted and saved successfully.";
 await renderFiles();
 }catch(error){
+console.error(error);
 status.textContent="Unable to save document. Check browser storage space.";
 }
 });
@@ -817,19 +841,16 @@ list.innerHTML="";
 if(!vaultKey)return;
 try{
 const files=await dbGetAll();
-if(!files.length){
-list.innerHTML='<div class="empty-small">No documents saved yet.</div>';
-return;
-}
+if(!files.length){list.innerHTML='<div class="empty-small">No documents saved yet.</div>';return;}
 files.forEach(file=>{
 const item=document.createElement("div");
 item.className="saved-item";
 const content=document.createElement("div");
 content.className="saved-item-content";
 const title=document.createElement("strong");
-title.textContent=file.title;
+title.textContent=file.title||file.fileName||"Document";
 const details=document.createElement("div");
-details.textContent=file.fileName+" • "+formatSize(file.size);
+details.textContent=(file.fileName||"document")+" • "+formatSize(file.size||0);
 const actions=document.createElement("div");
 actions.className="saved-actions";
 const open=document.createElement("button");
@@ -853,7 +874,8 @@ actions.append(open,download,del);
 item.append(content,actions);
 list.appendChild(item);
 });
-}catch{
+}catch(error){
+console.error(error);
 list.innerHTML='<div class="empty-small">Unable to load documents.</div>';
 }
 }
@@ -878,7 +900,10 @@ const url=URL.createObjectURL(blob);
 const tab=window.open(url,"_blank");
 if(!tab){URL.revokeObjectURL(url);alert("Allow pop-ups to open this document.");return;}
 setTimeout(()=>URL.revokeObjectURL(url),60000);
-}catch{alert("Unable to open document. Unlock the vault and try again.");}
+}catch(error){
+console.error(error);
+alert("Unable to open document. Unlock the vault and try again.");
+}
 }
 
 async function downloadSavedFile(id){
@@ -890,12 +915,15 @@ const blob=await getDecryptedFile(id);
 const url=URL.createObjectURL(blob);
 const anchor=document.createElement("a");
 anchor.href=url;
-anchor.download=record.fileName;
+anchor.download=record.fileName||"document";
 document.body.appendChild(anchor);
 anchor.click();
 anchor.remove();
 setTimeout(()=>URL.revokeObjectURL(url),60000);
-}catch{alert("Unable to download document. Unlock the vault and try again.");}
+}catch(error){
+console.error(error);
+alert("Unable to download document. Unlock the vault and try again.");
+}
 }
 
 function formatSize(bytes){
@@ -904,7 +932,7 @@ if(bytes<1048576)return(bytes/1024).toFixed(1)+" KB";
 return(bytes/1048576).toFixed(1)+" MB";
 }
 
-/* LOCK WHEN THE PAGE IS HIDDEN OR CLOSED */
+/* AUTO-LOCK */
 document.addEventListener("visibilitychange",()=>{
 if(document.visibilityState==="hidden"&&vaultKey)lockVault();
 });
@@ -913,8 +941,17 @@ if(vaultKey)lockVault();
 });
 
 /* STARTUP */
+(async()=>{
 renderTasks();
+try{
+await performFreshReset();
 updateVaultDisplay();
+}catch(error){
+console.error(error);
+document.getElementById("vaultStatus").textContent="Reset failed. Check browser storage permissions and reload.";
+alert("The old personal data could not be cleared. Please check browser storage permissions and reload.");
+}
+})();
 </script>
 </body>
 </html>
