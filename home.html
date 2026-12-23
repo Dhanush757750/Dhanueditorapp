@@ -119,7 +119,7 @@ button {
     padding: 30px 150px;
 }
 
-/* BOOKINGS MENU ON LEFT INSIDE SCHEDULE BOX */
+/* LEFT-SIDE MENU */
 .booking-menu {
     position: absolute;
     left: 20px;
@@ -128,17 +128,22 @@ button {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: 12px;
 }
 
-.booking-button {
+.menu-button {
     background: #5146ed;
     color: white;
-    padding: 13px 17px;
+    padding: 13px 15px;
     white-space: nowrap;
+    text-align: left;
+    width: 175px;
+    transition: 0.2s;
 }
 
-.booking-button:hover {
+.menu-button:hover {
     background: #764ba2;
+    transform: translateX(3px);
 }
 
 .date-heading {
@@ -204,18 +209,21 @@ button {
     }
 
     .schedule-area {
-        min-height: 330px;
-        padding: 85px 15px 25px;
+        min-height: 480px;
+        padding: 205px 15px 25px;
     }
 
     .booking-menu {
         top: 15px;
         left: 15px;
+        right: 15px;
         transform: none;
+        gap: 8px;
     }
 
-    .booking-button {
-        padding: 10px 13px;
+    .menu-button {
+        width: 100%;
+        padding: 10px 12px;
         font-size: 12px;
     }
 
@@ -257,11 +265,29 @@ button {
 
     <section class="schedule-area">
 
-        <!-- LEFT-SIDE BOOKINGS BUTTON -->
+        <!-- LEFT MENU INSIDE SCHEDULE BOX -->
         <div class="booking-menu">
-            <button class="booking-button" onclick="openBookings()">
+
+            <button class="menu-button"
+                onclick="openSaveethaPage('booking')">
                 📅 Bookings
             </button>
+
+            <button class="menu-button"
+                onclick="openSaveethaPage('requests')">
+                📝 Workflow Requests
+            </button>
+
+            <button class="menu-button"
+                onclick="openSaveethaPage('approvals')">
+                ✅ Workflow Approvals
+            </button>
+
+            <button class="menu-button"
+                onclick="openSaveethaPage('mycamu')">
+                🎓 My Camu
+            </button>
+
         </div>
 
         <!-- CENTRE TIMETABLE CONTENT -->
@@ -289,20 +315,38 @@ button {
 </main>
 
 <script>
+
 const LEARNER_URL =
 "https://learner.saveetha.in/academics/people_schedule/";
 
-const BOOKING_URL =
-"https://learner.saveetha.in/academicevents/event-booking/";
+const SAVEETHA_PAGES = {
+    booking:
+    "https://learner.saveetha.in/academicevents/event-booking/",
+
+    requests:
+    "https://learner.saveetha.in/academics/workflow-requests/",
+
+    approvals:
+    "https://learner.saveetha.in/academics/workflow-approvals/",
+
+    mycamu:
+    "https://www.mycamu.co.in/#/home/feed/profile"
+};
+
+/* OPEN SAVEETHA AND MY CAMU PAGES */
+function openSaveethaPage(page) {
+    const url = SAVEETHA_PAGES[page];
+
+    if (url) {
+        window.open(url, "_blank", "noopener");
+    }
+}
 
 const dayNames = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 
 let selectedDate = new Date();
 
-function openBookings() {
-    window.open(BOOKING_URL, "_blank", "noopener");
-}
-
+/* GET MONDAY */
 function getMonday(date) {
     const d = new Date(date);
     d.setHours(12,0,0,0);
@@ -314,6 +358,7 @@ function getMonday(date) {
     return d;
 }
 
+/* GET SELECTED DAY */
 function getDateForDay(dayName) {
     const monday = getMonday(new Date());
 
@@ -327,6 +372,7 @@ function getDateForDay(dayName) {
     return date;
 }
 
+/* FORMAT DATE */
 function formatDate(date) {
     return date.toLocaleDateString("en-IN", {
         weekday: "long",
@@ -336,6 +382,7 @@ function formatDate(date) {
     });
 }
 
+/* CREATE SAVEETHA TIMETABLE URL */
 function makeLearnerURL(date) {
     const params = new URLSearchParams({
         year: date.getFullYear(),
@@ -346,6 +393,7 @@ function makeLearnerURL(date) {
     return LEARNER_URL + "?" + params.toString();
 }
 
+/* DISPLAY SELECTED DAY */
 function showSchedule(date) {
     selectedDate = date;
 
@@ -373,16 +421,19 @@ function showSchedule(date) {
     };
 }
 
+/* DAY BUTTONS */
 document.querySelectorAll("#days button").forEach(button => {
     button.addEventListener("click", () => {
         showSchedule(getDateForDay(button.dataset.day));
     });
 });
 
+/* TODAY BUTTON */
 document.getElementById("todayBtn").onclick = () => {
     showSchedule(new Date());
 };
 
+/* LIVE CLOCK */
 function updateDateTime() {
     const now = new Date();
 
@@ -406,6 +457,7 @@ function updateDateTime() {
         });
 }
 
+/* BACK BUTTON */
 document.getElementById("backBtn").onclick = () => {
     if (history.length > 1) {
         history.back();
@@ -418,6 +470,7 @@ updateDateTime();
 setInterval(updateDateTime, 1000);
 
 showSchedule(new Date());
+
 </script>
 
 </body>
