@@ -7,455 +7,219 @@
 <title>Student Portal Menu</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+min-height:100vh;display:flex;align-items:center;
+justify-content:center;font-family:Arial,sans-serif;
+background:linear-gradient(120deg,#667eea,#764ba2);padding:20px
 }
-
-body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(120deg, #667eea, #764ba2);
-    padding: 20px;
+.datetime-box{
+position:fixed;top:20px;right:20px;min-width:210px;
+padding:12px 16px;background:#ffffff2b;color:white;
+border:1px solid #ffffff66;border-radius:12px;
+text-align:right;box-shadow:0 8px 20px #0002;
+backdrop-filter:blur(10px);z-index:1000
 }
-
-.datetime-box {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    min-width: 210px;
-    padding: 12px 16px;
-    background: rgba(255,255,255,0.17);
-    color: white;
-    border: 1px solid rgba(255,255,255,0.4);
-    border-radius: 12px;
-    text-align: right;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-    backdrop-filter: blur(10px);
-    z-index: 1000;
+.datetime-day{font-size:13px;font-weight:bold}
+.datetime-date{margin-top:5px;font-size:12px}
+.datetime-time{margin-top:6px;font-size:21px;font-weight:bold}
+.menu-card{
+width:350px;max-width:100%;background:white;
+border-radius:17px;overflow:hidden;
+box-shadow:0 18px 35px #0003
 }
-
-.datetime-day {
-    font-size: 13px;
-    font-weight: bold;
+.menu-header{
+background:#4f46e5;color:white;text-align:center;
+padding:22px;font-size:22px;font-weight:bold
 }
-
-.datetime-date {
-    margin-top: 5px;
-    font-size: 12px;
+.menu-item{
+display:flex;align-items:center;gap:15px;min-height:69px;
+padding:14px 20px;color:#333;text-decoration:none;
+font-size:15px;border-bottom:1px solid #eee;
+cursor:pointer;transition:.2s
 }
-
-.datetime-time {
-    margin-top: 6px;
-    font-size: 21px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    font-variant-numeric: tabular-nums;
+.menu-item:last-child{border-bottom:none}
+.menu-item:hover{background:#f1f0ff;padding-left:27px}
+.menu-icon{
+width:37px;height:37px;flex-shrink:0;
+display:flex;align-items:center;justify-content:center;
+border-radius:50%;background:#5146ed;color:white;font-size:18px
 }
-
-/* MAIN MENU */
-
-.menu-card {
-    width: 350px;
-    max-width: 100%;
-    background: white;
-    border-radius: 17px;
-    overflow: hidden;
-    box-shadow: 0 18px 35px rgba(0,0,0,0.22);
+.sites-page{
+display:none;width:850px;max-width:100%;max-height:85vh;
+overflow-y:auto;background:white;padding:30px;
+border-radius:17px;box-shadow:0 18px 35px #0003
 }
-
-.menu-header {
-    background: #4f46e5;
-    color: white;
-    text-align: center;
-    padding: 22px;
-    font-size: 22px;
-    font-weight: bold;
+.sites-page h1{color:#4f46e5;margin-bottom:10px;text-align:center}
+.sites-description{text-align:center;color:#777;margin-bottom:25px;font-size:14px}
+.sites-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px
 }
-
-.menu-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    min-height: 69px;
-    padding: 14px 20px;
-    color: #333;
-    text-decoration: none;
-    font-size: 15px;
-    border-bottom: 1px solid #eee;
-    cursor: pointer;
-    transition: 0.2s;
+.site-card{
+display:flex;flex-direction:column;align-items:center;
+justify-content:center;min-height:145px;padding:18px 10px;
+border:1px solid #eee;border-radius:12px;text-decoration:none;
+color:#333;background:white;transition:.3s
 }
-
-.menu-item:last-child {
-    border-bottom: none;
+.site-card:hover{
+transform:translateY(-7px);background:#f1f0ff;
+border-color:#5146ed;box-shadow:0 8px 18px #0002
 }
-
-.menu-item:hover {
-    background: #f1f0ff;
-    padding-left: 27px;
+.site-card img{width:65px;height:65px;object-fit:contain;margin-bottom:12px}
+.site-card span{font-size:14px;font-weight:bold;text-align:center}
+.site-category{
+grid-column:1/-1;color:#4f46e5;font-size:17px;
+font-weight:bold;padding-bottom:8px;border-bottom:2px solid #eee
 }
-
-.menu-icon {
-    width: 37px;
-    height: 37px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #5146ed;
-    color: white;
-    font-size: 18px;
+.back-button{
+display:inline-block;margin-top:25px;padding:10px 18px;
+background:#4f46e5;color:white;border:none;
+border-radius:7px;cursor:pointer;font-size:14px
 }
-
-/* SITES PAGE */
-
-.sites-page {
-    display: none;
-    width: 850px;
-    max-width: 100%;
-    max-height: 85vh;
-    overflow-y: auto;
-    background: white;
-    padding: 30px;
-    border-radius: 17px;
-    box-shadow: 0 18px 35px rgba(0,0,0,0.22);
-}
-
-.sites-page h1 {
-    color: #4f46e5;
-    margin-bottom: 10px;
-    text-align: center;
-}
-
-.sites-description {
-    text-align: center;
-    color: #777;
-    margin-bottom: 25px;
-    font-size: 14px;
-}
-
-.sites-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 20px;
-}
-
-.site-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 145px;
-    padding: 18px 10px;
-    border: 1px solid #eee;
-    border-radius: 12px;
-    text-decoration: none;
-    color: #333;
-    background: white;
-    transition: 0.3s;
-}
-
-.site-card:hover {
-    transform: translateY(-7px);
-    background: #f1f0ff;
-    border-color: #5146ed;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
-}
-
-.site-card img {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-    margin-bottom: 12px;
-}
-
-.site-card span {
-    display: block;
-    font-size: 14px;
-    font-weight: bold;
-    text-align: center;
-}
-
-.site-category {
-    grid-column: 1 / -1;
-    color: #4f46e5;
-    font-size: 17px;
-    font-weight: bold;
-    padding-bottom: 8px;
-    border-bottom: 2px solid #eee;
-}
-
-/* BACK BUTTON */
-
-.back-button {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 10px 18px;
-    background: #4f46e5;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.back-button:hover {
-    background: #3730a3;
-}
-
-/* MOBILE */
-
-@media (max-width: 520px) {
-    body {
-        padding: 15px;
-        padding-top: 125px;
-    }
-
-    .datetime-box {
-        top: 12px;
-        right: 12px;
-        min-width: 190px;
-        padding: 9px 12px;
-    }
-
-    .datetime-time {
-        font-size: 18px;
-    }
-
-    .sites-page {
-        padding: 20px;
-    }
-
-    .sites-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
+.back-button:hover{background:#3730a3}
+@media(max-width:520px){
+body{padding:15px;padding-top:125px}
+.datetime-box{top:12px;right:12px;min-width:190px;padding:9px 12px}
+.datetime-time{font-size:18px}
+.sites-page{padding:20px}
+.sites-grid{grid-template-columns:repeat(2,1fr);gap:12px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LIVE DATE AND TIME -->
-
 <div class="datetime-box">
-    <div class="datetime-day" id="liveDay">Loading day...</div>
-    <div class="datetime-date" id="liveDate">Loading date...</div>
-    <div class="datetime-time" id="liveTime">Loading time...</div>
+<div class="datetime-day" id="liveDay">Loading day...</div>
+<div class="datetime-date" id="liveDate">Loading date...</div>
+<div class="datetime-time" id="liveTime">Loading time...</div>
 </div>
-
-<!-- MAIN MENU -->
 
 <div class="menu-card" id="menu">
+<div class="menu-header">Student Portal Menu</div>
 
-    <div class="menu-header">Student Portal Menu</div>
+<a href="home.html" class="menu-item">
+<span class="menu-icon">🏠</span><span>Home</span>
+</a>
 
-    <a href="home.html" class="menu-item">
-        <span class="menu-icon">🏠</span>
-        <span>Home</span>
-    </a>
+<a href="income.html" class="menu-item" onclick="openIncome(event)">
+<span class="menu-icon">🔒</span><span>Income</span>
+</a>
 
-    <!-- PASSWORD PROTECTED INCOME -->
+<a href="task.html" class="menu-item">
+<span class="menu-icon">📋</span><span>Tasks</span>
+</a>
 
-    <a href="income.html" class="menu-item" onclick="openIncome(event)">
-        <span class="menu-icon">🔒</span>
-        <span>Income</span>
-    </a>
+<a href="calender.html" class="menu-item">
+<span class="menu-icon">▦</span><span>Activity Calendar</span>
+</a>
 
-    <!-- TASKS WITHOUT PASSWORD -->
+<a href="#" class="menu-item" onclick="showSites(event)">
+<span class="menu-icon">🌐</span><span>Sites</span>
+</a>
 
-    <a href="task.html" class="menu-item">
-        <span class="menu-icon">📋</span>
-        <span>Tasks</span>
-    </a>
-
-    <a href="calender.html" class="menu-item">
-        <span class="menu-icon">▦</span>
-        <span>Activity Calendar</span>
-    </a>
-
-    <a href="#" class="menu-item" onclick="showSites(event)">
-        <span class="menu-icon">🌐</span>
-        <span>Sites</span>
-    </a>
-
-    <a href="index.html" class="menu-item">
-        <span class="menu-icon">⇥</span>
-        <span>Logout</span>
-    </a>
-
+<a href="index.html" class="menu-item">
+<span class="menu-icon">⇥</span><span>Logout</span>
+</a>
 </div>
 
-<!-- SITES PAGE -->
-
 <div class="sites-page" id="sites">
+<h1>DHANUSH C</h1>
+<p class="sites-description">Click on any website logo to open the website</p>
 
-    <h1>DHANUSH C</h1>
+<div class="sites-grid">
+<div class="site-category">SITES</div>
 
-    <p class="sites-description">
-        Click on any website logo to open the website
-    </p>
+<a href="https://lms2.ai.saveetha.in/login/index.php" target="_blank" rel="noopener noreferrer" class="site-card">
+<img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg" alt="Moodle">
+<span>LMS.AI</span>
+</a>
 
-    <div class="sites-grid">
+<a href="https://lms2.cse.saveetha.in/" target="_blank" rel="noopener noreferrer" class="site-card">
+<img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg" alt="Moodle">
+<span>LMS.CSE</span>
+</a>
 
-        <div class="site-category">SITES</div>
+<a href="http://training.saveetha.in/" target="_blank" rel="noopener noreferrer" class="site-card">
+<img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg" alt="Training">
+<span>TRAINING</span>
+</a>
 
-        <a href="https://lms2.ai.saveetha.in/login/index.php"
-           target="_blank" rel="noopener noreferrer" class="site-card">
-            <img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg"
-                 alt="SEC Moodle Logo"
-                 onerror="this.src='https://moodle.org/favicon.ico'">
-            <span>LMS.AI</span>
-        </a>
+<a href="https://learner.saveetha.in/academics/people_schedule/" target="_blank" rel="noopener noreferrer" class="site-card">
+<img src="https://learner.saveetha.in/static/images/sec_logo_small.png" alt="SEC">
+<span>LEARNERS</span>
+</a>
 
-        <a href="https://lms2.cse.saveetha.in/"
-           target="_blank" rel="noopener noreferrer" class="site-card">
-            <img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg"
-                 alt="SEC Moodle Logo"
-                 onerror="this.src='https://moodle.org/favicon.ico'">
-            <span>LMS.CSE</span>
-        </a>
+<a href="https://training2.saveetha.in/login/index.php" target="_blank" rel="noopener noreferrer" class="site-card">
+<img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg" alt="Training">
+<span>TRAINING2</span>
+</a>
 
-        <a href="http://training.saveetha.in/"
-           target="_blank" rel="noopener noreferrer" class="site-card">
-            <img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg"
-                 alt="Training Logo"
-                 onerror="this.src='https://moodle.org/favicon.ico'">
-            <span>TRAINING</span>
-        </a>
+<a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="site-card">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/YouTube_full-color_icon_(2024).svg" alt="YouTube">
+<span>YouTube</span>
+</a>
 
-        <a href="https://learner.saveetha.in/academics/people_schedule/"
-           target="_blank" rel="noopener noreferrer" class="site-card">
-            <img src="https://learner.saveetha.in/static/images/sec_logo_small.png"
-                 alt="SEC Logo"
-                 onerror="this.src='https://moodle.org/favicon.ico'">
-            <span>LEARNERS</span>
-        </a>
+<a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="site-card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="ChatGPT">
+<span>ChatGPT</span>
+</a>
 
-        <a href="https://training2.saveetha.in/login/index.php"
-           target="_blank" rel="noopener noreferrer" class="site-card">
-            <img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg"
-                 alt="Training Logo"
-                 onerror="this.src='https://moodle.org/favicon.ico'">
-            <span>TRAINING2</span>
-        </a>
+<a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="site-card">
+<img src="https://www.gstatic.com/images/branding/product/2x/drive_2020q4_48dp.png" alt="Drive">
+<span>Google Drive</span>
+</a>
 
-        <a href="https://www.youtube.com"
-           target="_blank" rel="noopener noreferrer" class="site-card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/YouTube_full-color_icon_(2024).svg"
-                 alt="YouTube">
-            <span>YouTube</span>
-        </a>
+<a href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="site-card">
+<img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico" alt="Gmail">
+<span>Gmail</span>
+</a>
+</div>
 
-        <a href="https://chatgpt.com"
-           target="_blank" rel="noopener noreferrer" class="site-card">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg"
-                 alt="ChatGPT">
-            <span>ChatGPT</span>
-        </a>
-
-        <a href="https://drive.google.com"
-           target="_blank" rel="noopener noreferrer" class="site-card">
-            <img src="https://www.gstatic.com/images/branding/product/2x/drive_2020q4_48dp.png"
-                 alt="Google Drive">
-            <span>Google Drive</span>
-        </a>
-
-        <a href="https://mail.google.com"
-           target="_blank" rel="noopener noreferrer" class="site-card">
-            <img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico"
-                 alt="Gmail">
-            <span>Gmail</span>
-        </a>
-
-    </div>
-
-    <button class="back-button" onclick="goBack()">
-        ← Back to Menu
-    </button>
-
+<button class="back-button" onclick="goBack()">← Back to Menu</button>
 </div>
 
 <script>
-
-/* LIVE DATE AND TIME */
-
-function updateDateTime() {
-
-    const now = new Date();
-
-    document.getElementById("liveDay").textContent =
-        now.toLocaleDateString("en-IN", {
-            weekday: "long"
-        });
-
-    document.getElementById("liveDate").textContent =
-        now.toLocaleDateString("en-IN", {
-            day: "2-digit",
-            month: "long",
-            year: "numeric"
-        });
-
-    document.getElementById("liveTime").textContent =
-        now.toLocaleTimeString("en-IN", {
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: true
-        });
+function updateDateTime(){
+const now=new Date();
+document.getElementById("liveDay").textContent=
+now.toLocaleDateString("en-IN",{weekday:"long"});
+document.getElementById("liveDate").textContent=
+now.toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
+document.getElementById("liveTime").textContent=
+now.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
 }
-
 updateDateTime();
-setInterval(updateDateTime, 1000);
+setInterval(updateDateTime,1000);
 
+/* INCOME PASSWORD */
+const SHARED_INCOME_PASSWORD = "Dhanu@2026";
 
-/* INCOME PASSWORD SECURITY
-   Set one shared password below. It works on every device because it
-   is stored in this page's code, not in each device's localStorage.
-   NOTE: GitHub Pages is public; this is convenience protection only.
-*/
+function openIncome(event){
+event.preventDefault();
 
-const SHARED_INCOME_PASSWORD = "CHANGE_THIS_TO_YOUR_NEW_PASSWORD";
+const enteredPassword=prompt("🔒 Enter your Income password:");
 
-function openIncome(event) {
-    event.preventDefault();
-    const enteredPassword = prompt("🔒 Enter your Income password:");
-    if (enteredPassword === null) return;
-    if (enteredPassword === SHARED_INCOME_PASSWORD) {
-        window.location.href = "income.html";
-    } else {
-        alert("Incorrect password! Access denied.");
-    }
+if(enteredPassword===null)return;
+
+if(enteredPassword===SHARED_INCOME_PASSWORD){
+window.location.href="income.html";
+}else{
+alert("Incorrect password! Access denied.");
+}
 }
 
-
-/* OPEN SITES PAGE */
-
-function showSites(event) {
-
-    event.preventDefault();
-
-    document.getElementById("menu").style.display = "none";
-
-    document.getElementById("sites").style.display = "block";
+/* SITES */
+function showSites(event){
+event.preventDefault();
+document.getElementById("menu").style.display="none";
+document.getElementById("sites").style.display="block";
 }
 
-
-/* BACK TO MENU */
-
-function goBack() {
-
-    document.getElementById("sites").style.display = "none";
-
-    document.getElementById("menu").style.display = "block";
+function goBack(){
+document.getElementById("sites").style.display="none";
+document.getElementById("menu").style.display="block";
 }
-
 </script>
 
 </body>
