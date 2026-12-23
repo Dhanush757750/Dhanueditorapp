@@ -1,102 +1,999 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Income, Clients & Editors Tracker</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}body{min-height:100vh;padding:25px 15px;color:#292743;background:linear-gradient(-45deg,#667eea,#764ba2,#8e7be8,#5f72bd);background-size:400% 400%;animation:bg 12s ease infinite}@keyframes bg{50%{background-position:100% 50%}}
-.datetime{position:fixed;top:15px;right:15px;z-index:5;color:white;text-align:right;background:#ffffff29;border:1px solid #ffffff66;border-radius:12px;padding:10px 14px;backdrop-filter:blur(10px)}.datetime strong,.datetime span{display:block;margin:3px}
-.page{max-width:1050px;margin:95px auto 0}.panel{background:white;border-radius:20px;padding:25px;box-shadow:0 18px 45px #2c1d5540}.top,.toolbar,.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:28px;color:#40358c}.subtitle,.muted{color:#7b8193;font-size:13px;margin-top:6px}.btn{border:0;border-radius:9px;padding:10px 15px;color:white;font-weight:bold;cursor:pointer;background:linear-gradient(135deg,#667eea,#764ba2)}.btn:hover{filter:brightness(.95)}.btn.green{background:#26966a}.btn.red{background:#d95368}.toolbar{margin:22px 0}.toolbar input,.amount-input,.name-input{padding:10px;border:1px solid #dfe2f0;border-radius:8px;font:inherit}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#f5f2ff;border:1px solid #eee9ff;border-radius:12px;padding:15px}.stat span{display:block;color:#777;font-size:12px}.stat strong{display:block;color:#654fc0;font-size:22px;margin-top:7px}.section{margin-top:25px}.payment-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.payment-panel{min-width:0;border:1px solid #e9e5f7;border-radius:13px;padding:13px;background:#fff}.payment-panel h3{font-size:16px;color:#51449a;margin-bottom:8px}.person-card{border:1px solid #eeeaf7;border-radius:10px;padding:10px;margin:9px 0;background:#fcfbff}.person-title{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.person-title b{color:#39315f}.person-total{font-size:12px;font-weight:bold;color:#21865e}.person-checks{display:flex;gap:6px;flex-wrap:wrap}.person-checks .check{padding:6px;font-size:11px}.add-box input{min-width:0}@media(max-width:720px){.payment-columns{grid-template-columns:1fr}}.section-head{margin-bottom:12px}.section h2{font-size:19px;color:#44378f}.day-card{border:1px solid #e9e7f3;border-radius:13px;margin:11px 0;padding:14px;background:#fff}.day-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.day-head strong{color:#42378c}.slots,.person-list{display:flex;gap:8px;flex-wrap:wrap}.check{display:inline-flex;align-items:center;gap:6px;background:#f7f5ff;border:1px solid #e8e3ff;border-radius:8px;padding:8px;font-size:12px;color:#514879}.check input{accent-color:#7655c7;width:16px;height:16px}.person{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #eeeaf7;border-radius:9px;padding:9px;margin:7px 0;background:#fcfbff}.person b{min-width:80px}.person small{color:#777}.empty{font-size:13px;color:#888;padding:8px}.add-box{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.amount-input{width:115px}.status{font-size:12px;font-weight:bold;color:#b56b25}.status.done{color:#21865e}.note{font-size:12px;color:#777;line-height:1.6;margin-top:16px}
-.payments-page{display:none}.payments-page.active{display:block}.main-page.hidden{display:none}.payment-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.payment-summary .stat strong{font-size:20px}.settlement-card{border:1px solid #e9e5f7;border-radius:12px;padding:13px;margin:10px 0;background:#fcfbff}.settlement-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.settlement-head b{color:#39315f}.settlement-amount{font-size:18px;font-weight:bold;color:#654fc0;margin:8px 0}.settlement-meta{font-size:12px;color:#777;line-height:1.6}.settle-check{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border-radius:8px;background:#f0fff7;border:1px solid #ccebdc;color:#26734f;font-weight:bold;font-size:12px}.settle-check input{width:17px;height:17px;accent-color:#26966a}.unsettled{color:#b56b25}.settled{color:#21865e}.payment-group h3{margin:14px 0 8px;color:#51449a}.payment-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-@media(max-width:650px){body{padding:10px}.page{margin-top:100px}.panel{padding:15px}.summary,.payment-summary{grid-template-columns:1fr}.day-card{padding:10px}.person{align-items:flex-start}.datetime{top:8px;right:8px;font-size:12px}}
-</style></head>
-<body>
-<div class="datetime"><strong id="liveDay"></strong><span id="liveDate"></span><strong id="liveTime"></strong></div>
-<main class="page">
-<section class="panel main-page" id="mainPage">
-<div class="top"><div><h1>Income Management sheet</h1><p class="subtitle">Daily income, client payments and editor payments</p></div><div class="payment-actions"><button class="btn green" id="openPayments">Payments →</button><button class="btn" onclick="history.back()">← Back</button></div></div>
-<div class="toolbar"><label><b>Select month</b> <input type="month" id="monthPicker"></label><button class="btn" id="todayBtn">Current month</button><button class="btn red" id="clearBtn">Clear selected month</button></div>
-<div class="summary"><div class="stat"><span>Daily-slot income this month</span><strong id="earned">₹0</strong></div><div class="stat"><span>Client amounts</span><strong id="clientTotal">₹0</strong></div><div class="stat"><span>Editor amounts</span><strong id="editorTotal">₹0</strong></div></div>
-<div class="section">
-<div class="section-head"><h2>Clients & Editors Payment Tracker</h2><span class="muted">Amount checkboxes are saved separately for every date</span></div>
-<div class="payment-columns">
-  <div class="payment-panel"><h3>Clients</h3><div class="add-box"><input class="name-input" id="clientName" placeholder="New client name"><button class="btn" id="addClient">+ Add Client</button></div><div id="clientNames" class="person-list"></div></div>
-  <div class="payment-panel"><h3>Editors</h3><div class="add-box"><input class="name-input" id="editorName" placeholder="New editor name"><button class="btn" id="addEditor">+ Add Editor</button></div><div id="editorNames" class="person-list"></div></div>
-</div></div>
-<div class="section"><div class="section-head"><h2>Daily checklist</h2><span class="muted">3 × ₹200 + 3 × ₹500 · ₹2,100 maximum per day</span></div><div id="dailyRows"></div></div>
-<p class="note">--------------------->ALL PAYMENTS MANAGED CALCULATED CHECKED BY THE RESPECTIVE OWNER HICH MANAGED AND ORGANISED BY MR.DHANUSH C<-----------------------</p>
-</section>
-<section class="panel payments-page" id="paymentsPage">
-<div class="top"><div><h1>Payments overview</h1><p class="subtitle">Monthly totals calculated from the amount boxes checked on the main page</p></div><div class="payment-actions"><button class="btn" id="backToMain">← Main page</button></div></div>
-<div class="toolbar"><label><b>Selected month</b> <input type="month" id="paymentMonthPicker"></label><span class="muted">Change month here or on the main page</span></div>
-<div class="payment-summary"><div class="stat"><span>Total client amount checked</span><strong id="payClientTotal">₹0</strong></div><div class="stat"><span>Total editor amount checked</span><strong id="payEditorTotal">₹0</strong></div><div class="stat"><span>Total amount pending settlement</span><strong id="payPendingTotal">₹0</strong></div></div>
-<div class="payment-columns"><div class="payment-panel payment-group"><h3>Client payment list</h3><div id="clientPaymentList"></div></div><div class="payment-panel payment-group"><h3>Editor payment list</h3><div id="editorPaymentList"></div></div></div>
-<p class="note">--------->ALL PAYMENTS AND TRANSACTIONS ARE VERIFIED AND SETTELED BY THE RESPECTIVE OWNERS WHICH IS MANAGED AND ORGANISED BY MR.DHANUSH C<--------</p>
-</section>
-</main>
-<script>
-const slots=[200,200,200,500,500,500], money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
-const $=id=>document.getElementById(id);const picker=$('monthPicker'),paymentPicker=$('paymentMonthPicker');
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const namesKey='incomeTrackerPeople_v3';let people=get(namesKey,null);
-if(!people){people={clients:Array.from({length:5},(_,i)=>({id:'client_default_'+(i+1),name:'Client '+(i+1)})),editors:Array.from({length:2},(_,i)=>({id:'editor_default_'+(i+1),name:'Editor '+(i+1)}))};put(namesKey,people)}
-const CLIENT_AMOUNTS=[100,100,300,300,300,400,400,400,500,500,500,500],EDITOR_AMOUNTS=[300,300,150,150,200,200];
-function monthKey(){return picker.value}function dateKey(day){return monthKey()+'-'+String(day).padStart(2,'0')}function recordKey(date){return 'incomeTrackerDay_v2_'+date}function readDay(date){return get(recordKey(date),{slots:[],clients:{},editors:{}})}function saveDay(date,data){put(recordKey(date),data)}
-function settlementKey(month,type,id){return 'incomeTrackerSettlement_v1_'+month+'_'+type+'_'+id}
-function isSettled(month,type,id){return !!get(settlementKey(month,type,id),false)}
-function setSettled(month,type,id,value){put(settlementKey(month,type,id),!!value)}
-function renderPeople(){$('clientNames').innerHTML='';$('editorNames').innerHTML='';[['clients','clientNames'],['editors','editorNames']].forEach(([type,target])=>{people[type].forEach(p=>{const d=document.createElement('div');d.className='person';const label=document.createElement('b');label.textContent=p.name;const del=document.createElement('button');del.className='btn red';del.textContent='Remove';del.onclick=()=>{if(confirm('Remove '+p.name+' from the list? Past daily records will remain saved.')){people[type]=people[type].filter(x=>x.id!==p.id);put(namesKey,people);render()}};d.append(label,del);$(target).append(d)})})}
-function render(){if(!monthKey())return;renderPeople();const [y,m]=monthKey().split('-').map(Number),count=new Date(y,m,0).getDate();$('dailyRows').innerHTML='';let earned=0,clientSum=0,editorSum=0;
-for(let day=1;day<=count;day++){const date=dateKey(day),dt=new Date(y,m-1,day),data=readDay(date),card=document.createElement('div');card.className='day-card';const head=document.createElement('div');head.className='day-head';const title=document.createElement('strong');title.textContent=dt.toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});const daily=document.createElement('span');daily.className='status';const slotWrap=document.createElement('div');slotWrap.className='slots';
-slots.forEach((amount,i)=>{const lab=document.createElement('label');lab.className='check';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!data.slots[i];cb.onchange=()=>{const d=readDay(date);d.slots[i]=cb.checked;saveDay(date,d);render()};lab.append(cb,document.createTextNode(money(amount)));slotWrap.append(lab);if(data.slots[i])earned+=amount});
-const slotTotal=slots.reduce((sum,a,i)=>sum+(data.slots[i]?a:0),0);daily.textContent='Daily income: '+money(slotTotal);head.append(title,daily);card.append(head,slotWrap);const columns=document.createElement('div');columns.className='payment-columns';
-[['clients','Client payments',CLIENT_AMOUNTS],['editors','Editor payments',EDITOR_AMOUNTS]].forEach(([type,heading,amounts])=>{const panel=document.createElement('div');panel.className='payment-panel';const h=document.createElement('h3');h.textContent=heading;panel.append(h);if(!people[type].length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No '+type+' added yet.';panel.append(empty)}
-people[type].forEach(person=>{let state=data[type][person.id]||[];if(!Array.isArray(state))state=state.amountChecks||[];const personBox=document.createElement('div');personBox.className='person-card';const top=document.createElement('div');top.className='person-title';const name=document.createElement('b');name.textContent=person.name;const total=document.createElement('span');total.className='person-total';const checks=document.createElement('div');checks.className='person-checks';let paid=0,checkedCount=0;
-amounts.forEach((amount,index)=>{const lab=document.createElement('label');lab.className='check';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state[index];if(cb.checked){paid+=amount;checkedCount++}cb.onchange=()=>{const d=readDay(date);if(!Array.isArray(d[type][person.id])){const old=d[type][person.id];d[type][person.id]=old?.amountChecks||[]}d[type][person.id][index]=cb.checked;saveDay(date,d);render()};lab.append(cb,document.createTextNode(money(amount)));checks.append(lab)});
-total.textContent='Selected: '+money(paid)+' ('+checkedCount+' boxes)';if(type==='clients')clientSum+=paid;else editorSum+=paid;top.append(name,total);personBox.append(top,checks);panel.append(personBox)});columns.append(panel)});card.append(columns);$('dailyRows').append(card)}
-$('earned').textContent=money(earned);$('clientTotal').textContent=money(clientSum);$('editorTotal').textContent=money(editorSum)}
-function collectMonthly(type,amounts){const [y,m]=monthKey().split('-').map(Number),days=new Date(y,m,0).getDate();return people[type].map(person=>{let total=0,count=0,activeDays=0;for(let day=1;day<=days;day++){const date=dateKey(day),data=readDay(date),raw=data[type]?.[person.id]||[],checks=Array.isArray(raw)?raw:(raw.amountChecks||[]);let dayTotal=0;checks.forEach((checked,i)=>{if(checked&&amounts[i]!=null){total+=amounts[i];count++;dayTotal+=amounts[i]}});if(dayTotal)activeDays++}return{person,total,count,activeDays,settled:isSettled(monthKey(),type,person.id)}})}
-function downloadPersonTransactions(type, person, amounts){
-  const [y,m]=monthKey().split('-').map(Number);
-  const days=new Date(y,m,0).getDate();
-  const rows=[['Date','Name','Type','Transaction amount (INR)','Payment status']];
-  for(let day=1;day<=days;day++){
-    const date=dateKey(day),data=readDay(date);
-    const raw=data[type]?.[person.id]||[];
-    const checks=Array.isArray(raw)?raw:(raw.amountChecks||[]);
-    checks.forEach((checked,index)=>{
-      if(checked && amounts[index]!=null){
-        const d=new Date(y,m-1,day);
-        rows.push([d.toLocaleDateString('en-IN'),person.name,type==='clients'?'Client':'Editor',amounts[index],isSettled(monthKey(),type,person.id)?'Settled':'Pending']);
-      }
-    });
-  }
-  if(rows.length===1){
-    alert('No checked transactions found for '+person.name+' in this month.');
-    return;
-  }
-  const csv=rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download=(person.name.replace(/[^a-z0-9_-]+/gi,'_')||'person')+'_transactions_'+monthKey()+'.csv';
-  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{min-height:100vh;padding:25px 15px;color:#292743;background:linear-gradient(-45deg,#667eea,#764ba2,#8e7be8,#5f72bd);background-size:400% 400%;animation:bg 12s ease infinite}
+@keyframes bg{50%{background-position:100% 50%}}
+
+.datetime{position:fixed;top:15px;right:15px;z-index:5;color:white;text-align:right;background:#ffffff29;border:1px solid #ffffff66;border-radius:12px;padding:10px 14px;backdrop-filter:blur(10px)}
+.datetime strong,.datetime span{display:block;margin:3px}
+
+.page{max-width:1050px;margin:95px auto 0}
+.panel{background:white;border-radius:20px;padding:25px;box-shadow:0 18px 45px #2c1d5540}
+.top,.toolbar,.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:28px;color:#40358c}
+.subtitle,.muted{color:#7b8193;font-size:13px;margin-top:6px}
+.btn{border:0;border-radius:9px;padding:10px 15px;color:white;font-weight:bold;cursor:pointer;background:linear-gradient(135deg,#667eea,#764ba2)}
+.btn:hover{filter:brightness(.95)}
+.btn.green{background:#26966a}
+.btn.red{background:#d95368}
+.toolbar{margin:22px 0}
+.toolbar input,.amount-input,.name-input{padding:10px;border:1px solid #dfe2f0;border-radius:8px;font:inherit}
+
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{background:#f5f2ff;border:1px solid #eee9ff;border-radius:12px;padding:15px}
+.stat span{display:block;color:#777;font-size:12px}
+.stat strong{display:block;color:#654fc0;font-size:22px;margin-top:7px}
+
+.section{margin-top:25px}
+.payment-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.payment-panel{min-width:0;border:1px solid #e9e5f7;border-radius:13px;padding:13px;background:#fff}
+.payment-panel h3{font-size:16px;color:#51449a;margin-bottom:8px}
+.person-card{border:1px solid #eeeaf7;border-radius:10px;padding:10px;margin:9px 0;background:#fcfbff}
+.person-title{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.person-title b{color:#39315f}
+.person-total{font-size:12px;font-weight:bold;color:#21865e}
+.person-checks{display:flex;gap:6px;flex-wrap:wrap}
+.person-checks .check{padding:6px;font-size:11px}
+.add-box input{min-width:0}
+
+.section-head{margin-bottom:12px}
+.section h2{font-size:19px;color:#44378f}
+.day-card{border:1px solid #e9e7f3;border-radius:13px;margin:11px 0;padding:14px;background:#fff}
+.day-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.day-head strong{color:#42378c}
+.slots,.person-list{display:flex;gap:8px;flex-wrap:wrap}
+.check{display:inline-flex;align-items:center;gap:6px;background:#f7f5ff;border:1px solid #e8e3ff;border-radius:8px;padding:8px;font-size:12px;color:#514879}
+.check input{accent-color:#7655c7;width:16px;height:16px}
+.person{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #eeeaf7;border-radius:9px;padding:9px;margin:7px 0;background:#fcfbff}
+.person b{min-width:80px}
+.person small{color:#777}
+.empty{font-size:13px;color:#888;padding:8px}
+.add-box{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.amount-input{width:115px}
+.status{font-size:12px;font-weight:bold;color:#b56b25}
+.status.done{color:#21865e}
+.note{font-size:12px;color:#777;line-height:1.6;margin-top:16px}
+
+.payments-page{display:none}
+.payments-page.active{display:block}
+.main-page.hidden{display:none}
+.payment-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.payment-summary .stat strong{font-size:20px}
+.settlement-card{border:1px solid #e9e5f7;border-radius:12px;padding:13px;margin:10px 0;background:#fcfbff}
+.settlement-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.settlement-head b{color:#39315f}
+.settlement-amount{font-size:18px;font-weight:bold;color:#654fc0;margin:8px 0}
+.settlement-meta{font-size:12px;color:#777;line-height:1.6}
+.settle-check{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border-radius:8px;background:#f0fff7;border:1px solid #ccebdc;color:#26734f;font-weight:bold;font-size:12px;margin-top:12px}
+.settle-check input{width:17px;height:17px;accent-color:#26966a}
+.unsettled{color:#b56b25}
+.settled{color:#21865e}
+.payment-group h3{margin:14px 0 8px;color:#51449a}
+.payment-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+.transaction-list{margin-top:12px;border-top:1px solid #eeeaf7;padding-top:10px}
+.transaction-list-title{font-size:13px;color:#51449a;font-weight:bold;margin-bottom:7px}
+.transaction-row{display:flex;justify-content:space-between;gap:10px;padding:8px 4px;border-bottom:1px solid #f0edf7;font-size:12px}
+.transaction-row strong{color:#51449a}
+.transaction-total{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding:10px;background:#f5f2ff;border-radius:8px;font-size:13px;font-weight:bold}
+.download-column{margin-top:15px;padding-top:12px;border-top:1px solid #e9e5f7}
+.download-column .btn{width:100%}
+
+@media(max-width:720px){.payment-columns{grid-template-columns:1fr}}
+@media(max-width:650px){
+body{padding:10px}
+.page{margin-top:100px}
+.panel{padding:15px}
+.summary,.payment-summary{grid-template-columns:1fr}
+.day-card{padding:10px}
+.person{align-items:flex-start}
+.datetime{top:8px;right:8px;font-size:12px}
 }
-function renderPayments(){if(!monthKey())return;paymentPicker.value=monthKey();const clients=collectMonthly('clients',CLIENT_AMOUNTS),editors=collectMonthly('editors',EDITOR_AMOUNTS);let clientTotal=clients.reduce((s,x)=>s+x.total,0),editorTotal=editors.reduce((s,x)=>s+x.total,0),pending=[...clients,...editors].reduce((s,x)=>s+(x.settled?0:x.total),0);$('payClientTotal').textContent=money(clientTotal);$('payEditorTotal').textContent=money(editorTotal);$('payPendingTotal').textContent=money(pending);
-[['clientPaymentList',clients,'Client'],['editorPaymentList',editors,'Editor']].forEach(([target,items,type])=>{const root=$(target);root.innerHTML='';if(!items.length){root.innerHTML='<p class="empty">No '+type.toLowerCase()+' added yet.</p>';return}items.forEach(item=>{const card=document.createElement('div');card.className='settlement-card';const head=document.createElement('div');head.className='settlement-head';const name=document.createElement('b');name.textContent=item.person.name;const status=document.createElement('strong');status.className=item.settled?'settled':'unsettled';status.textContent=item.settled?'Payment Settled':'Not Settled';head.append(name,status);const amount=document.createElement('div');amount.className='settlement-amount';amount.textContent=money(item.total);const meta=document.createElement('div');meta.className='settlement-meta';meta.textContent=item.count+' amount boxes checked across '+item.activeDays+' day(s) in this month.';const label=document.createElement('label');label.className='settle-check';const cb=document.createElement('input');cb.type='checkbox';cb.checked=item.settled;cb.onchange=()=>{setSettled(monthKey(),type.toLowerCase()+'s',item.person.id,cb.checked);renderPayments()};label.append(cb,document.createTextNode('Payment settled'));
-const download=document.createElement('button');
-download.className='btn';
-download.type='button';
-download.textContent='⬇ Download transactions';
-download.onclick=()=>downloadPersonTransactions(type.toLowerCase()+'s',item.person,type==='Client'?CLIENT_AMOUNTS:EDITOR_AMOUNTS);
-card.append(head,amount,meta,label,download);root.append(card)})})}
-function showPayments(){picker.value=monthKey();$('mainPage').classList.add('hidden');$('paymentsPage').classList.add('active');renderPayments();window.scrollTo(0,0)}
-function showMain(){$('paymentsPage').classList.remove('active');$('mainPage').classList.remove('hidden');picker.value=paymentPicker.value||monthKey();render();window.scrollTo(0,0)}
-function addPerson(type,inputId){const input=$(inputId),name=input.value.trim();if(!name){alert('Enter a name first.');return}people[type].push({id:type+'_'+Date.now()+'_'+Math.random().toString(16).slice(2),name});put(namesKey,people);input.value='';render()}
-$('addClient').onclick=()=>addPerson('clients','clientName');$('addEditor').onclick=()=>addPerson('editors','editorName');picker.onchange=()=>{render();if($('paymentsPage').classList.contains('active'))renderPayments()};paymentPicker.onchange=()=>{picker.value=paymentPicker.value;renderPayments()};
-$('openPayments').onclick=showPayments;$('backToMain').onclick=showMain;
-function setCurrent(){const n=new Date();picker.value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');render()}$('todayBtn').onclick=setCurrent;
-$('clearBtn').onclick=()=>{if(confirm('Clear all income and payment records for '+monthKey()+'?')){const [y,m]=monthKey().split('-').map(Number),days=new Date(y,m,0).getDate();for(let d=1;d<=days;d++)localStorage.removeItem(recordKey(dateKey(d)));people.clients.concat(people.editors).forEach(p=>['clients','editors'].forEach(t=>localStorage.removeItem(settlementKey(monthKey(),t,p.id))));render()}};
-function clock(){const n=new Date();$('liveDay').textContent=n.toLocaleDateString('en-IN',{weekday:'long'});$('liveDate').textContent=n.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});$('liveTime').textContent=n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})}clock();setInterval(clock,1000);setCurrent();
-</script></body></html>
+</style>
+</head>
+
+<body>
+
+<div class="datetime">
+<strong id="liveDay"></strong>
+<span id="liveDate"></span>
+<strong id="liveTime"></strong>
+</div>
+
+<main class="page">
+
+<section class="panel main-page" id="mainPage">
+
+<div class="top">
+<div>
+<h1>Income Management sheet</h1>
+<p class="subtitle">Daily income, client payments and editor payments</p>
+</div>
+<div class="payment-actions">
+<button class="btn green" id="openPayments">Payments →</button>
+<button class="btn" onclick="history.back()">← Back</button>
+</div>
+</div>
+
+<div class="toolbar">
+<label><b>Select month</b> <input type="month" id="monthPicker"></label>
+<button class="btn" id="todayBtn">Current month</button>
+<button class="btn red" id="clearBtn">Clear selected month</button>
+</div>
+
+<div class="summary">
+<div class="stat"><span>Daily-slot income this month</span><strong id="earned">₹0</strong></div>
+<div class="stat"><span>Client checked amounts</span><strong id="clientTotal">₹0</strong></div>
+<div class="stat"><span>Editor checked amounts</span><strong id="editorTotal">₹0</strong></div>
+</div>
+
+<div class="section">
+<div class="section-head">
+<h2>Clients & Editors Payment Tracker</h2>
+<span class="muted">Amount checkboxes are saved separately for every date</span>
+</div>
+
+<div class="payment-columns">
+
+<div class="payment-panel">
+<h3>Clients</h3>
+<div class="add-box">
+<input class="name-input" id="clientName" placeholder="New client name">
+<button class="btn" id="addClient">+ Add Client</button>
+</div>
+<div id="clientNames" class="person-list"></div>
+</div>
+
+<div class="payment-panel">
+<h3>Editors</h3>
+<div class="add-box">
+<input class="name-input" id="editorName" placeholder="New editor name">
+<button class="btn" id="addEditor">+ Add Editor</button>
+</div>
+<div id="editorNames" class="person-list"></div>
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<div class="section-head">
+<h2>Daily checklist</h2>
+<span class="muted">3 × ₹200 + 3 × ₹500 · ₹2,100 maximum per day</span>
+</div>
+<div id="dailyRows"></div>
+</div>
+
+<p class="note">
+Records are saved automatically in this browser and are separated by exact date (YYYY-MM-DD).
+Select another month or year to view its records. Clearing a month deletes its daily income and payment records.
+</p>
+
+</section>
+
+
+<section class="panel payments-page" id="paymentsPage">
+
+<div class="top">
+<div>
+<h1>Payments overview</h1>
+<p class="subtitle">Monthly totals calculated from the amount boxes checked on the main page</p>
+</div>
+<div class="payment-actions">
+<button class="btn" id="backToMain">← Main page</button>
+</div>
+</div>
+
+<div class="toolbar">
+<label><b>Selected month</b> <input type="month" id="paymentMonthPicker"></label>
+<span class="muted">Change month here or on the main page</span>
+</div>
+
+<div class="payment-summary">
+<div class="stat"><span>Total client amount checked</span><strong id="payClientTotal">₹0</strong></div>
+<div class="stat"><span>Total editor amount checked</span><strong id="payEditorTotal">₹0</strong></div>
+<div class="stat"><span>Total amount pending settlement</span><strong id="payPendingTotal">₹0</strong></div>
+</div>
+
+<div class="payment-columns">
+
+<div class="payment-panel payment-group">
+<h3>Client payment list</h3>
+<div id="clientPaymentList"></div>
+</div>
+
+<div class="payment-panel payment-group">
+<h3>Editor payment list</h3>
+<div id="editorPaymentList"></div>
+</div>
+
+</div>
+
+<p class="note">
+Each person's total is the sum of their checked amount boxes across the selected month.
+Tick “Payment settled” only after the payment has been received or paid.
+The settlement status is saved separately for each person and month.
+</p>
+
+</section>
+
+</main>
+
+
+<script>
+
+const slots=[200,200,200,500,500,500];
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+
+const $=id=>document.getElementById(id);
+const picker=$('monthPicker');
+const paymentPicker=$('paymentMonthPicker');
+
+const get=(k,d)=>{
+    try{return JSON.parse(localStorage.getItem(k))??d}
+    catch{return d}
+};
+
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+const namesKey='incomeTrackerPeople_v3';
+
+let people=get(namesKey,null);
+
+if(!people){
+    people={
+        clients:Array.from({length:5},(_,i)=>({
+            id:'client_default_'+(i+1),
+            name:'Client '+(i+1)
+        })),
+        editors:Array.from({length:2},(_,i)=>({
+            id:'editor_default_'+(i+1),
+            name:'Editor '+(i+1)
+        }))
+    };
+    put(namesKey,people);
+}
+
+const CLIENT_AMOUNTS=[100,100,300,300,300,400,400,400,500,500,500,500,200,150];
+const EDITOR_AMOUNTS=[300,300,300,300];
+
+function monthKey(){
+    return picker.value;
+}
+
+function dateKey(day){
+    return monthKey()+'-'+String(day).padStart(2,'0');
+}
+
+function recordKey(date){
+    return 'incomeTrackerDay_v2_'+date;
+}
+
+function readDay(date){
+    return get(recordKey(date),{
+        slots:[],
+        clients:{},
+        editors:{}
+    });
+}
+
+function saveDay(date,data){
+    put(recordKey(date),data);
+}
+
+function settlementKey(month,type,id){
+    return 'incomeTrackerSettlement_v1_'+month+'_'+type+'_'+id;
+}
+
+function isSettled(month,type,id){
+    return !!get(settlementKey(month,type,id),false);
+}
+
+function setSettled(month,type,id,value){
+    put(settlementKey(month,type,id),!!value);
+}
+
+
+function renderPeople(){
+
+    $('clientNames').innerHTML='';
+    $('editorNames').innerHTML='';
+
+    [['clients','clientNames'],['editors','editorNames']].forEach(([type,target])=>{
+
+        people[type].forEach(p=>{
+
+            const d=document.createElement('div');
+            d.className='person';
+
+            const label=document.createElement('b');
+            label.textContent=p.name;
+
+            const del=document.createElement('button');
+            del.className='btn red';
+            del.textContent='Remove';
+
+            del.onclick=()=>{
+
+                if(confirm('Remove '+p.name+' from the list? Past daily records will remain saved.')){
+
+                    people[type]=people[type].filter(x=>x.id!==p.id);
+
+                    put(namesKey,people);
+                    render();
+                }
+            };
+
+            d.append(label,del);
+            $(target).append(d);
+
+        });
+
+    });
+
+}
+
+
+function render(){
+
+    if(!monthKey())return;
+
+    renderPeople();
+
+    const [y,m]=monthKey().split('-').map(Number);
+    const count=new Date(y,m,0).getDate();
+
+    $('dailyRows').innerHTML='';
+
+    let earned=0;
+    let clientSum=0;
+    let editorSum=0;
+
+    for(let day=1;day<=count;day++){
+
+        const date=dateKey(day);
+        const dt=new Date(y,m-1,day);
+        const data=readDay(date);
+
+        const card=document.createElement('div');
+        card.className='day-card';
+
+        const head=document.createElement('div');
+        head.className='day-head';
+
+        const title=document.createElement('strong');
+        title.textContent=dt.toLocaleDateString('en-IN',{
+            weekday:'long',
+            day:'2-digit',
+            month:'long',
+            year:'numeric'
+        });
+
+        const daily=document.createElement('span');
+        daily.className='status';
+
+        const slotWrap=document.createElement('div');
+        slotWrap.className='slots';
+
+        slots.forEach((amount,i)=>{
+
+            const lab=document.createElement('label');
+            lab.className='check';
+
+            const cb=document.createElement('input');
+            cb.type='checkbox';
+            cb.checked=!!data.slots[i];
+
+            cb.onchange=()=>{
+
+                const d=readDay(date);
+                d.slots[i]=cb.checked;
+                saveDay(date,d);
+                render();
+
+            };
+
+            lab.append(cb,document.createTextNode(money(amount)));
+            slotWrap.append(lab);
+
+            if(data.slots[i])earned+=amount;
+
+        });
+
+        const slotTotal=slots.reduce(
+            (sum,a,i)=>sum+(data.slots[i]?a:0),0
+        );
+
+        daily.textContent='Daily income: '+money(slotTotal);
+
+        head.append(title,daily);
+        card.append(head,slotWrap);
+
+        const columns=document.createElement('div');
+        columns.className='payment-columns';
+
+        [
+            ['clients','Client payments',CLIENT_AMOUNTS],
+            ['editors','Editor payments',EDITOR_AMOUNTS]
+        ].forEach(([type,heading,amounts])=>{
+
+            const panel=document.createElement('div');
+            panel.className='payment-panel';
+
+            const h=document.createElement('h3');
+            h.textContent=heading;
+
+            panel.append(h);
+
+            if(!people[type].length){
+
+                const empty=document.createElement('div');
+                empty.className='empty';
+                empty.textContent='No '+type+' added yet.';
+                panel.append(empty);
+
+            }
+
+            people[type].forEach(person=>{
+
+                let state=data[type][person.id]||[];
+
+                if(!Array.isArray(state)){
+                    state=state.amountChecks||[];
+                }
+
+                const personBox=document.createElement('div');
+                personBox.className='person-card';
+
+                const top=document.createElement('div');
+                top.className='person-title';
+
+                const name=document.createElement('b');
+                name.textContent=person.name;
+
+                const total=document.createElement('span');
+                total.className='person-total';
+
+                const checks=document.createElement('div');
+                checks.className='person-checks';
+
+                let paid=0;
+                let checkedCount=0;
+
+                amounts.forEach((amount,index)=>{
+
+                    const lab=document.createElement('label');
+                    lab.className='check';
+
+                    const cb=document.createElement('input');
+                    cb.type='checkbox';
+                    cb.checked=!!state[index];
+
+                    if(cb.checked){
+                        paid+=amount;
+                        checkedCount++;
+                    }
+
+                    cb.onchange=()=>{
+
+                        const d=readDay(date);
+
+                        if(!Array.isArray(d[type][person.id])){
+
+                            const old=d[type][person.id];
+
+                            d[type][person.id]=old?.amountChecks||[];
+
+                        }
+
+                        d[type][person.id][index]=cb.checked;
+
+                        saveDay(date,d);
+                        render();
+
+                    };
+
+                    lab.append(cb,document.createTextNode(money(amount)));
+                    checks.append(lab);
+
+                });
+
+                total.textContent='Selected: '+money(paid)+' ('+checkedCount+' boxes)';
+
+                if(type==='clients')clientSum+=paid;
+                else editorSum+=paid;
+
+                top.append(name,total);
+                personBox.append(top,checks);
+                panel.append(personBox);
+
+            });
+
+            columns.append(panel);
+
+        });
+
+        card.append(columns);
+        $('dailyRows').append(card);
+
+    }
+
+    $('earned').textContent=money(earned);
+    $('clientTotal').textContent=money(clientSum);
+    $('editorTotal').textContent=money(editorSum);
+
+}
+
+
+/* MONTHLY TRANSACTION COLLECTION */
+
+function collectMonthly(type,amounts){
+
+    const [y,m]=monthKey().split('-').map(Number);
+    const days=new Date(y,m,0).getDate();
+
+    return people[type].map(person=>{
+
+        let total=0;
+        let count=0;
+        let activeDays=0;
+
+        const transactions=[];
+
+        for(let day=1;day<=days;day++){
+
+            const date=dateKey(day);
+            const data=readDay(date);
+
+            const raw=data[type]?.[person.id]||[];
+
+            const checks=Array.isArray(raw)
+                ?raw
+                :(raw.amountChecks||[]);
+
+            let dayTotal=0;
+
+            checks.forEach((checked,index)=>{
+
+                if(checked&&amounts[index]!=null){
+
+                    const amount=amounts[index];
+
+                    total+=amount;
+                    count++;
+                    dayTotal+=amount;
+
+                    transactions.push({
+                        date:date,
+                        amount:amount
+                    });
+
+                }
+
+            });
+
+            if(dayTotal>0)activeDays++;
+
+        }
+
+        return{
+            person,
+            total,
+            count,
+            activeDays,
+            transactions,
+            settled:isSettled(monthKey(),type,person.id)
+        };
+
+    });
+
+}
+
+
+/* DOWNLOAD CLIENT OR EDITOR CSV */
+
+function downloadPaymentList(type,items){
+
+    const rows=[
+        ['Name','Date','Checked Amount']
+    ];
+
+    items.forEach(item=>{
+
+        item.transactions.forEach(transaction=>{
+
+            rows.push([
+                item.person.name,
+                transaction.date,
+                transaction.amount
+            ]);
+
+        });
+
+        rows.push([
+            item.person.name+' TOTAL',
+            '',
+            item.total
+        ]);
+
+        rows.push(['','','']);
+
+    });
+
+    const csv='\uFEFF'+rows.map(row=>
+        row.map(value=>
+            '"'+String(value).replace(/"/g,'""')+'"'
+        ).join(',')
+    ).join('\r\n');
+
+    const blob=new Blob([csv],{
+        type:'text/csv;charset=utf-8;'
+    });
+
+    const url=URL.createObjectURL(blob);
+
+    const link=document.createElement('a');
+    link.href=url;
+    link.download=type+'_payment_transactions_'+monthKey()+'.csv';
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+}
+
+
+/* PAYMENTS PAGE */
+
+function renderPayments(){
+
+    if(!monthKey())return;
+
+    paymentPicker.value=monthKey();
+
+    const clients=collectMonthly('clients',CLIENT_AMOUNTS);
+    const editors=collectMonthly('editors',EDITOR_AMOUNTS);
+
+    const clientTotal=clients.reduce((s,x)=>s+x.total,0);
+    const editorTotal=editors.reduce((s,x)=>s+x.total,0);
+
+    const pending=[...clients,...editors].reduce(
+        (s,x)=>s+(x.settled?0:x.total),0
+    );
+
+    $('payClientTotal').textContent=money(clientTotal);
+    $('payEditorTotal').textContent=money(editorTotal);
+    $('payPendingTotal').textContent=money(pending);
+
+    [
+        ['clientPaymentList',clients,'Client','clients'],
+        ['editorPaymentList',editors,'Editor','editors']
+    ].forEach(([target,items,type,storageType])=>{
+
+        const root=$(target);
+        root.innerHTML='';
+
+        if(!items.length){
+
+            root.innerHTML='<p class="empty">No '+type.toLowerCase()+' added yet.</p>';
+            return;
+
+        }
+
+        items.forEach(item=>{
+
+            const card=document.createElement('div');
+            card.className='settlement-card';
+
+            const head=document.createElement('div');
+            head.className='settlement-head';
+
+            const name=document.createElement('b');
+            name.textContent=item.person.name;
+
+            const status=document.createElement('strong');
+            status.className=item.settled?'settled':'unsettled';
+            status.textContent=item.settled?'Payment Settled':'Not Settled';
+
+            head.append(name,status);
+
+            const amount=document.createElement('div');
+            amount.className='settlement-amount';
+            amount.textContent='Total: '+money(item.total);
+
+            const meta=document.createElement('div');
+            meta.className='settlement-meta';
+            meta.textContent=item.count+
+                ' amount boxes checked across '+
+                item.activeDays+' day(s) in this month.';
+
+            /* TRANSACTION DATES AND AMOUNTS */
+
+            const transactionList=document.createElement('div');
+            transactionList.className='transaction-list';
+
+            const transactionHeading=document.createElement('div');
+            transactionHeading.className='transaction-list-title';
+            transactionHeading.textContent='Checked amount list';
+
+            transactionList.append(transactionHeading);
+
+            if(item.transactions.length===0){
+
+                const empty=document.createElement('p');
+                empty.className='empty';
+                empty.textContent='No checked amounts this month.';
+
+                transactionList.append(empty);
+
+            }else{
+
+                item.transactions.forEach(transaction=>{
+
+                    const row=document.createElement('div');
+                    row.className='transaction-row';
+
+                    const date=document.createElement('span');
+                    date.textContent=transaction.date;
+
+                    const value=document.createElement('strong');
+                    value.textContent=money(transaction.amount);
+
+                    row.append(date,value);
+                    transactionList.append(row);
+
+                });
+
+            }
+
+            const transactionTotal=document.createElement('div');
+            transactionTotal.className='transaction-total';
+
+            const totalLabel=document.createElement('span');
+            totalLabel.textContent='Total checked amount';
+
+            const totalValue=document.createElement('strong');
+            totalValue.textContent=money(item.total);
+
+            transactionTotal.append(totalLabel,totalValue);
+            transactionList.append(transactionTotal);
+
+            /* SETTLEMENT CHECKBOX */
+
+            const label=document.createElement('label');
+            label.className='settle-check';
+
+            const cb=document.createElement('input');
+            cb.type='checkbox';
+            cb.checked=item.settled;
+
+            cb.onchange=()=>{
+
+                setSettled(
+                    monthKey(),
+                    storageType,
+                    item.person.id,
+                    cb.checked
+                );
+
+                renderPayments();
+
+            };
+
+            label.append(
+                cb,
+                document.createTextNode('Payment settled')
+            );
+
+            card.append(
+                head,
+                amount,
+                meta,
+                transactionList,
+                label
+            );
+
+            root.append(card);
+
+        });
+
+        /* SEPARATE DOWNLOAD BUTTON FOR EACH COLUMN */
+
+        const downloadArea=document.createElement('div');
+        downloadArea.className='download-column';
+
+        const downloadButton=document.createElement('button');
+        downloadButton.className='btn green';
+
+        downloadButton.textContent='⬇ Download '+type+' payment list';
+
+        downloadButton.onclick=()=>{
+            downloadPaymentList(storageType,items);
+        };
+
+        downloadArea.append(downloadButton);
+        root.append(downloadArea);
+
+    });
+
+}
+
+
+/* PAGE NAVIGATION */
+
+function showPayments(){
+
+    picker.value=monthKey();
+
+    $('mainPage').classList.add('hidden');
+    $('paymentsPage').classList.add('active');
+
+    renderPayments();
+
+    window.scrollTo(0,0);
+
+}
+
+function showMain(){
+
+    $('paymentsPage').classList.remove('active');
+    $('mainPage').classList.remove('hidden');
+
+    picker.value=paymentPicker.value||monthKey();
+
+    render();
+
+    window.scrollTo(0,0);
+
+}
+
+
+/* ADD CLIENTS AND EDITORS */
+
+function addPerson(type,inputId){
+
+    const input=$(inputId);
+    const name=input.value.trim();
+
+    if(!name){
+        alert('Enter a name first.');
+        return;
+    }
+
+    people[type].push({
+        id:type+'_'+Date.now()+'_'+Math.random().toString(16).slice(2),
+        name:name
+    });
+
+    put(namesKey,people);
+
+    input.value='';
+
+    render();
+
+}
+
+$('addClient').onclick=()=>addPerson('clients','clientName');
+$('addEditor').onclick=()=>addPerson('editors','editorName');
+
+
+/* MONTH SELECTION */
+
+picker.onchange=()=>{
+
+    render();
+
+    if($('paymentsPage').classList.contains('active')){
+        renderPayments();
+    }
+
+};
+
+paymentPicker.onchange=()=>{
+
+    picker.value=paymentPicker.value;
+
+    render();
+    renderPayments();
+
+};
+
+
+/* BUTTON EVENTS */
+
+$('openPayments').onclick=showPayments;
+$('backToMain').onclick=showMain;
+
+function setCurrent(){
+
+    const n=new Date();
+
+    picker.value=n.getFullYear()+'-'+
+        String(n.getMonth()+1).padStart(2,'0');
+
+    render();
+
+}
+
+$('todayBtn').onclick=setCurrent;
+
+
+/* CLEAR SELECTED MONTH */
+
+$('clearBtn').onclick=()=>{
+
+    if(confirm('Clear all income and payment records for '+monthKey()+'?')){
+
+        const [y,m]=monthKey().split('-').map(Number);
+        const days=new Date(y,m,0).getDate();
+
+        for(let d=1;d<=days;d++){
+
+            localStorage.removeItem(recordKey(dateKey(d)));
+
+        }
+
+        people.clients.concat(people.editors).forEach(p=>{
+
+            ['clients','editors'].forEach(t=>{
+
+                localStorage.removeItem(
+                    settlementKey(monthKey(),t,p.id)
+                );
+
+            });
+
+        });
+
+        render();
+
+        if($('paymentsPage').classList.contains('active')){
+            renderPayments();
+        }
+
+    }
+
+};
+
+
+/* LIVE DATE AND TIME */
+
+function clock(){
+
+    const n=new Date();
+
+    $('liveDay').textContent=n.toLocaleDateString(
+        'en-IN',
+        {weekday:'long'}
+    );
+
+    $('liveDate').textContent=n.toLocaleDateString(
+        'en-IN',
+        {day:'2-digit',month:'long',year:'numeric'}
+    );
+
+    $('liveTime').textContent=n.toLocaleTimeString(
+        'en-IN',
+        {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}
+    );
+
+}
+
+clock();
+
+setInterval(clock,1000);
+
+setCurrent();
+
+</script>
+</body>
+</html>
