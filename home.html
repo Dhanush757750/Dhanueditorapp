@@ -30,9 +30,9 @@ body {
 }
 
 .container {
-    width: 900px;
+    width: 950px;
     max-width: 100%;
-    padding: 25px;
+    padding: 28px;
     background: white;
     border-radius: 18px;
     box-shadow: 0 18px 35px #0003;
@@ -60,8 +60,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 h1 {
@@ -106,8 +105,10 @@ button {
     color: white;
 }
 
+/* MAIN SCHEDULE BOX */
 .schedule-area {
-    min-height: 350px;
+    position: relative;
+    min-height: 365px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -115,7 +116,29 @@ button {
     text-align: center;
     background: #f7f6ff;
     border-radius: 12px;
-    padding: 25px;
+    padding: 30px 150px;
+}
+
+/* BOOKINGS MENU ON LEFT INSIDE SCHEDULE BOX */
+.booking-menu {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.booking-button {
+    background: #5146ed;
+    color: white;
+    padding: 13px 17px;
+    white-space: nowrap;
+}
+
+.booking-button:hover {
+    background: #764ba2;
 }
 
 .date-heading {
@@ -154,7 +177,7 @@ button {
     border-top: 1px solid #eee;
 }
 
-@media(max-width:600px) {
+@media(max-width:650px) {
     body {
         align-items: flex-start;
         padding: 10px;
@@ -181,7 +204,23 @@ button {
     }
 
     .schedule-area {
-        min-height: 300px;
+        min-height: 330px;
+        padding: 85px 15px 25px;
+    }
+
+    .booking-menu {
+        top: 15px;
+        left: 15px;
+        transform: none;
+    }
+
+    .booking-button {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    .date-heading {
+        font-size: 17px;
     }
 }
 </style>
@@ -218,6 +257,14 @@ button {
 
     <section class="schedule-area">
 
+        <!-- LEFT-SIDE BOOKINGS BUTTON -->
+        <div class="booking-menu">
+            <button class="booking-button" onclick="openBookings()">
+                📅 Bookings
+            </button>
+        </div>
+
+        <!-- CENTRE TIMETABLE CONTENT -->
         <div class="date-heading" id="selectedDate"></div>
 
         <p class="description">
@@ -245,13 +292,20 @@ button {
 const LEARNER_URL =
 "https://learner.saveetha.in/academics/people_schedule/";
 
+const BOOKING_URL =
+"https://learner.saveetha.in/academicevents/event-booking/";
+
 const dayNames = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 
 let selectedDate = new Date();
 
+function openBookings() {
+    window.open(BOOKING_URL, "_blank", "noopener");
+}
+
 function getMonday(date) {
     const d = new Date(date);
-    d.setHours(12, 0, 0, 0);
+    d.setHours(12,0,0,0);
 
     const day = d.getDay();
 
@@ -268,7 +322,6 @@ function getDateForDay(dayName) {
     ].indexOf(dayName);
 
     const date = new Date(monday);
-
     date.setDate(monday.getDate() + index);
 
     return date;
