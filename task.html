@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Tasks</title>
+<title>My Tasks & Personal Data</title>
 
 <style>
 * {
@@ -32,33 +32,24 @@ body {
     100% { background-position: 0% 50%; }
 }
 
-/* Added: Live date and time */
 .datetime-box {
     position: fixed;
     top: 20px;
     right: 20px;
     min-width: 210px;
     padding: 12px 16px;
-    background: rgba(255, 255, 255, 0.17);
+    background: rgba(255,255,255,.17);
     color: white;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255,255,255,.4);
     border-radius: 12px;
     text-align: right;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
     backdrop-filter: blur(10px);
     z-index: 1000;
 }
 
-.datetime-day {
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.datetime-date {
-    margin-top: 5px;
-    font-size: 12px;
-}
-
+.datetime-day { font-size: 13px; font-weight: bold; }
+.datetime-date { margin-top: 5px; font-size: 12px; }
 .datetime-time {
     margin-top: 6px;
     font-size: 21px;
@@ -67,7 +58,6 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
-/* Back to Menu Button */
 .back-btn {
     position: fixed;
     top: 20px;
@@ -77,46 +67,30 @@ body {
     gap: 8px;
     padding: 12px 20px;
     color: white;
-    background: linear-gradient(135deg, #55369b, #8b5bd3);
-    border: 1px solid rgba(255,255,255,0.4);
+    background: linear-gradient(135deg,#55369b,#8b5bd3);
+    border: 1px solid rgba(255,255,255,.4);
     border-radius: 12px;
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 5px 16px rgba(35,15,80,0.25);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 16px rgba(35,15,80,.25);
     z-index: 1000;
-}
-
-.back-btn:hover {
-    transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 9px 22px rgba(35,15,80,0.35);
-}
-
-.back-btn:active {
-    transform: scale(0.96);
 }
 
 .tasks-card {
     width: 100%;
-    max-width: 650px;
+    max-width: 700px;
     padding: 28px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(255,255,255,0.7);
+    background: rgba(255,255,255,.96);
+    border: 1px solid rgba(255,255,255,.7);
     border-radius: 22px;
-    box-shadow: 0 20px 55px rgba(35, 15, 80, 0.25);
-    animation: slideIn 0.7s ease both;
+    box-shadow: 0 20px 55px rgba(35,15,80,.25);
+    animation: slideIn .7s ease both;
 }
 
 @keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(0.98);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    from { opacity: 0; transform: translateY(25px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .header {
@@ -127,10 +101,7 @@ body {
     margin-bottom: 8px;
 }
 
-.header h1 {
-    font-size: 28px;
-    color: #55369b;
-}
+.header h1 { font-size: 28px; color: #55369b; }
 
 .task-count {
     padding: 8px 12px;
@@ -148,9 +119,28 @@ body {
     margin-bottom: 23px;
 }
 
-.progress-area {
+.page-tabs {
+    display: flex;
+    gap: 10px;
     margin-bottom: 22px;
 }
+
+.tab-btn {
+    flex: 1;
+    padding: 13px;
+    border-radius: 11px;
+    color: #6943a9;
+    background: #f0eaff;
+    font-size: 14px;
+}
+
+.tab-btn.active {
+    color: white;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    box-shadow: 0 5px 14px rgba(102,80,190,.25);
+}
+
+.progress-area { margin-bottom: 22px; }
 
 .progress-label {
     display: flex;
@@ -172,8 +162,8 @@ body {
     width: 0%;
     height: 100%;
     border-radius: 20px;
-    background: linear-gradient(90deg, #667eea, #9b59d0);
-    transition: width 0.45s ease;
+    background: linear-gradient(90deg,#667eea,#9b59d0);
+    transition: width .45s ease;
 }
 
 .add-task {
@@ -182,45 +172,41 @@ body {
     margin-bottom: 18px;
 }
 
-.add-task input {
-    flex: 1;
+input, textarea {
+    font-size: 14px;
+}
+
+.add-task input,
+.data-form input,
+.data-form textarea {
+    width: 100%;
     min-width: 0;
     padding: 13px 14px;
     border: 1px solid #e0d9f1;
     border-radius: 11px;
     outline: none;
-    font-size: 14px;
-    transition: border 0.25s, box-shadow 0.25s;
 }
 
-.add-task input:focus {
+.add-task input:focus,
+.data-form input:focus,
+.data-form textarea:focus {
     border-color: #8b5bd3;
-    box-shadow: 0 0 0 4px rgba(139, 91, 211, 0.12);
+    box-shadow: 0 0 0 4px rgba(139,91,211,.12);
 }
 
 button {
     border: none;
     cursor: pointer;
     font-weight: bold;
-    transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+    transition: transform .25s, box-shadow .25s, background .25s;
 }
 
-.add-btn {
+.add-btn, .primary-btn {
     padding: 12px 20px;
     color: white;
     border-radius: 11px;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    box-shadow: 0 5px 14px rgba(102, 80, 190, 0.25);
-}
-
-.add-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 9px 20px rgba(102, 80, 190, 0.35);
-}
-
-.add-btn:active,
-.action-btn:active {
-    transform: scale(0.96);
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    box-shadow: 0 5px 14px rgba(102,80,190,.25);
 }
 
 .task-toolbar {
@@ -231,10 +217,7 @@ button {
     margin-bottom: 10px;
 }
 
-.task-toolbar h2 {
-    font-size: 17px;
-    color: #44336f;
-}
+.task-toolbar h2 { font-size: 17px; color: #44336f; }
 
 .clear-btn {
     background: #f4efff;
@@ -242,11 +225,6 @@ button {
     padding: 9px 12px;
     border-radius: 9px;
     font-size: 12px;
-}
-
-.clear-btn:hover {
-    background: #e8dcff;
-    transform: translateY(-2px);
 }
 
 .task-list {
@@ -263,25 +241,12 @@ button {
     background: #faf8ff;
     border: 1px solid #eee8fa;
     border-radius: 12px;
-    animation: taskAppear 0.35s ease both;
-    transition: transform 0.25s, box-shadow 0.25s, border 0.25s;
-}
-
-@keyframes taskAppear {
-    from {
-        opacity: 0;
-        transform: translateX(-12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+    transition: transform .25s, box-shadow .25s;
 }
 
 .task:hover {
     transform: translateY(-2px);
-    border-color: #d9c8fa;
-    box-shadow: 0 7px 18px rgba(80, 48, 130, 0.08);
+    box-shadow: 0 7px 18px rgba(80,48,130,.08);
 }
 
 .task input[type="checkbox"] {
@@ -313,11 +278,6 @@ button {
     font-size: 12px;
 }
 
-.delete-btn:hover {
-    background: #ffdce3;
-    transform: scale(1.05);
-}
-
 .empty-state {
     text-align: center;
     padding: 35px 10px;
@@ -336,10 +296,131 @@ button {
     font-size: 12px;
 }
 
+.hidden { display: none !important; }
+
+.data-section h2 {
+    color: #55369b;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: #89839c;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.data-panel {
+    padding: 18px;
+    margin-bottom: 16px;
+    background: #faf8ff;
+    border: 1px solid #eee8fa;
+    border-radius: 14px;
+}
+
+.data-panel h3 {
+    color: #55369b;
+    font-size: 16px;
+    margin-bottom: 13px;
+}
+
+.data-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.data-form textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.data-form button {
+    align-self: flex-start;
+}
+
+.saved-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.saved-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    background: white;
+    border: 1px solid #eee8fa;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.saved-item-content {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.saved-item-content strong {
+    color: #55369b;
+}
+
+.saved-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.small-btn {
+    padding: 7px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+    background: #eee7ff;
+    color: #6841a8;
+}
+
+.danger-btn {
+    background: #fff0f2;
+    color: #cf526b;
+}
+
+.notice {
+    padding: 11px;
+    background: #f0eaff;
+    border-radius: 9px;
+    color: #6841a8;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.status-message {
+    font-size: 13px;
+    margin-top: 8px;
+    color: #6841a8;
+    overflow-wrap: anywhere;
+}
+
+.empty-small {
+    font-size: 13px;
+    color: #9991ad;
+    padding: 10px 0;
+}
+
+.file-input {
+    padding: 10px;
+    background: white;
+    border: 1px dashed #cbb9eb;
+    border-radius: 10px;
+}
+
 @media (max-width: 480px) {
-    body {
-        padding: 78px 10px 18px;
-    }
+    body { padding: 78px 10px 18px; }
 
     .back-btn {
         top: 12px;
@@ -353,29 +434,13 @@ button {
         border-radius: 17px;
     }
 
-    .header h1 {
-        font-size: 23px;
-    }
+    .header h1 { font-size: 23px; }
 
-    .add-task {
-        flex-wrap: wrap;
-    }
+    .add-task { flex-wrap: wrap; }
+    .add-task input { flex-basis: 100%; }
 
-    .add-task input {
-        width: 100%;
-        flex-basis: 100%;
-    }
+    .add-btn { width: 100%; }
 
-    .add-btn {
-        width: 100%;
-    }
-
-    .task {
-        padding: 12px 10px;
-        gap: 9px;
-    }
-
-    /* Added: Date and time on small screens */
     .datetime-box {
         top: 12px;
         right: 10px;
@@ -386,12 +451,17 @@ button {
     .datetime-day { font-size: 11px; }
     .datetime-date { font-size: 10px; }
     .datetime-time { font-size: 16px; }
+
+    .data-panel { padding: 13px; }
+
+    .saved-item { flex-direction: column; }
+    .saved-actions { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }
 </style>
@@ -399,20 +469,18 @@ button {
 
 <body>
 
-<!-- Added: Live Date and Time -->
 <div class="datetime-box">
     <div class="datetime-day" id="liveDay">Loading day...</div>
     <div class="datetime-date" id="liveDate">Loading date...</div>
     <div class="datetime-time" id="liveTime">Loading time...</div>
 </div>
 
-<!-- Back to Menu Button -->
 <button type="button" class="back-btn" onclick="goToMenu()">
-    <span aria-hidden="true">←</span>
-    Back
+    <span aria-hidden="true">←</span> Back
 </button>
 
 <main class="tasks-card">
+
     <div class="header">
         <h1>My Tasks</h1>
         <span class="task-count" id="taskCount">0 tasks</span>
@@ -420,90 +488,199 @@ button {
 
     <p class="subtitle">Stay focused, finish your tasks, and make progress every day.</p>
 
-    <div class="progress-area">
-        <div class="progress-label">
-            <span>Daily progress</span>
-            <strong id="progressText">0% completed</strong>
-        </div>
-        <div class="progress">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-    </div>
-
-    <form class="add-task" id="addTaskForm">
-        <input
-            type="text"
-            id="newTask"
-            placeholder="Enter a new task..."
-            maxlength="200"
-            required
-        >
-        <button type="submit" class="add-btn">+ Add Task</button>
-    </form>
-
-    <div class="task-toolbar">
-        <h2>Your to-do list</h2>
-        <button type="button" class="clear-btn action-btn" id="clearCompleted">
-            Clear completed
+    <div class="page-tabs">
+        <button type="button" class="tab-btn active" id="openTasksBtn" onclick="showPage('tasks')">
+            Open Tasks
+        </button>
+        <button type="button" class="tab-btn" id="openDataBtn" onclick="showPage('data')">
+            Data
         </button>
     </div>
 
-    <div class="task-list" id="taskList"></div>
+    <!-- TASKS PAGE -->
+    <section id="tasksPage">
 
-    <div class="footer">One task at a time. Keep moving forward!</div>
+        <div class="progress-area">
+            <div class="progress-label">
+                <span>Daily progress</span>
+                <strong id="progressText">0% completed</strong>
+            </div>
+            <div class="progress">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <form class="add-task" id="addTaskForm">
+            <input type="text" id="newTask"
+                   placeholder="Enter a new task..."
+                   maxlength="200" required>
+            <button type="submit" class="add-btn">+ Add Task</button>
+        </form>
+
+        <div class="task-toolbar">
+            <h2>Your to-do list</h2>
+            <button type="button" class="clear-btn" id="clearCompleted">
+                Clear completed
+            </button>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+
+        <div class="footer">One task at a time. Keep moving forward!</div>
+    </section>
+
+    <!-- DATA PAGE -->
+    <section id="dataPage" class="data-section hidden">
+
+        <h2>My Personal Data</h2>
+        <p class="section-description">
+            Save your passwords, contacts, website links and documents in one place.
+        </p>
+
+        <!-- PASSWORD VAULT -->
+        <div class="data-panel">
+            <h3>🔐 Password Saver</h3>
+
+            <div class="notice">
+                Create a master password to protect your saved website passwords.
+                Your password records are encrypted in this browser.
+                If you forget the master password, the encrypted records cannot be recovered.
+            </div>
+
+            <div id="vaultSetup" class="data-form">
+                <input type="password" id="masterPassword"
+                       placeholder="Create master password" minlength="8">
+                <input type="password" id="confirmMasterPassword"
+                       placeholder="Confirm master password" minlength="8">
+                <button type="button" class="primary-btn" onclick="createVault()">
+                    Create Password Vault
+                </button>
+            </div>
+
+            <div id="vaultUnlock" class="data-form hidden">
+                <input type="password" id="unlockPassword"
+                       placeholder="Enter master password">
+                <button type="button" class="primary-btn" onclick="unlockVault()">
+                    Unlock Vault
+                </button>
+            </div>
+
+            <div id="vaultLocked" class="status-message"></div>
+
+            <div id="vaultContent" class="hidden">
+                <div class="notice">Your password vault is unlocked.</div>
+
+                <form class="data-form" id="passwordForm">
+                    <input type="text" id="websiteName"
+                           placeholder="Website / App name" required>
+                    <input type="text" id="websiteUsername"
+                           placeholder="Username / Email" required>
+                    <input type="password" id="websitePassword"
+                           placeholder="Website password" required>
+                    <button type="submit" class="primary-btn">Save Password</button>
+                </form>
+
+                <div class="saved-list" id="passwordList"></div>
+
+                <button type="button" class="small-btn danger-btn"
+                        style="margin-top:12px" onclick="lockVault()">
+                    Lock Password Vault
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTACTS -->
+        <div class="data-panel">
+            <h3>📱 Names & Mobile Numbers</h3>
+
+            <form class="data-form" id="contactForm">
+                <input type="text" id="contactName"
+                       placeholder="Enter name" required>
+                <input type="tel" id="contactMobile"
+                       placeholder="Enter mobile number" required>
+                <button type="submit" class="primary-btn">Save Contact</button>
+            </form>
+
+            <div class="saved-list" id="contactList"></div>
+        </div>
+
+        <!-- LINKS -->
+        <div class="data-panel">
+            <h3>🔗 Save Website Links</h3>
+
+            <form class="data-form" id="linkForm">
+                <input type="text" id="linkTitle"
+                       placeholder="Link name" required>
+                <input type="url" id="linkAddress"
+                       placeholder="https://example.com" required>
+                <button type="submit" class="primary-btn">Save Link</button>
+            </form>
+
+            <div class="saved-list" id="linkList"></div>
+        </div>
+
+        <!-- DOCUMENTS -->
+        <div class="data-panel">
+            <h3>📁 Document Saver</h3>
+
+            <div class="notice">
+                Upload documents to keep them saved in this browser.
+                Opening or downloading a document will not remove it from your saved list.
+            </div>
+
+            <form class="data-form" id="fileForm">
+                <input type="text" id="fileTitle"
+                       placeholder="Document name (optional)">
+                <input type="file" id="fileInput" class="file-input" required>
+                <button type="submit" class="primary-btn">Save Document</button>
+            </form>
+
+            <div class="status-message" id="fileStatus"></div>
+            <div class="saved-list" id="fileList"></div>
+        </div>
+
+        <div class="footer">
+            Your data is stored locally in this browser.
+        </div>
+
+    </section>
+
 </main>
 
 <script>
+/* STORAGE KEYS */
 const STORAGE_KEY = "purpleMyTasksList";
+const CONTACTS_KEY = "purpleSavedContacts_v1";
+const LINKS_KEY = "purpleSavedLinks_v1";
+const VAULT_KEY = "purplePasswordVault_v1";
 
+/* DEFAULT TASKS */
 const defaultTasks = [
-    {
-        id: 1,
-        text: "Complete DBMS assignment",
-        completed: false
-    },
-    {
-        id: 2,
-        text: "Study for CIA exam",
-        completed: false
-    },
-    {
-        id: 3,
-        text: "Work on project report",
-        completed: false
-    }
+    { id: 1, text: "Complete DBMS assignment", completed: false },
+    { id: 2, text: "Study for CIA exam", completed: false },
+    { id: 3, text: "Work on project report", completed: false }
 ];
 
 let tasks = [];
+let vaultKey = null;
+let passwordRecords = [];
 
+/* LOAD TASKS WITHOUT CHANGING EXISTING STORAGE KEY */
 try {
     const savedTasks = localStorage.getItem(STORAGE_KEY);
-    tasks = savedTasks === null
-        ? defaultTasks
-        : JSON.parse(savedTasks);
+    tasks = savedTasks === null ? defaultTasks : JSON.parse(savedTasks);
 
-    if (!Array.isArray(tasks)) {
-        tasks = defaultTasks;
-    }
+    if (!Array.isArray(tasks)) tasks = defaultTasks;
 } catch (error) {
     tasks = defaultTasks;
 }
 
-const taskList = document.getElementById("taskList");
-const taskCount = document.getElementById("taskCount");
-const progressText = document.getElementById("progressText");
-const progressFill = document.getElementById("progressFill");
-const addTaskForm = document.getElementById("addTaskForm");
-const newTaskInput = document.getElementById("newTask");
-
-/* Added: Update live date and time every second */
+/* DATE AND TIME */
 function updateDateTime() {
     const now = new Date();
 
     document.getElementById("liveDay").textContent =
-        now.toLocaleDateString("en-IN", {
-            weekday: "long"
-        });
+        now.toLocaleDateString("en-IN", { weekday: "long" });
 
     document.getElementById("liveDate").textContent =
         now.toLocaleDateString("en-IN", {
@@ -524,11 +701,35 @@ function updateDateTime() {
 updateDateTime();
 setInterval(updateDateTime, 1000);
 
-/* Redirect to the menu page */
+/* NAVIGATION */
 function goToMenu() {
     window.location.href = "dashboard_mobile_same_laptop_view.html";
 }
 
+function showPage(page) {
+    const tasksPage = document.getElementById("tasksPage");
+    const dataPage = document.getElementById("dataPage");
+    const tasksBtn = document.getElementById("openTasksBtn");
+    const dataBtn = document.getElementById("openDataBtn");
+
+    if (page === "data") {
+        tasksPage.classList.add("hidden");
+        dataPage.classList.remove("hidden");
+        tasksBtn.classList.remove("active");
+        dataBtn.classList.add("active");
+        renderContacts();
+        renderLinks();
+        renderFiles();
+        updateVaultDisplay();
+    } else {
+        dataPage.classList.add("hidden");
+        tasksPage.classList.remove("hidden");
+        dataBtn.classList.remove("active");
+        tasksBtn.classList.add("active");
+    }
+}
+
+/* TASK STORAGE */
 function saveTasks() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
@@ -538,6 +739,7 @@ function saveTasks() {
 }
 
 function renderTasks() {
+    const taskList = document.getElementById("taskList");
     taskList.innerHTML = "";
 
     if (tasks.length === 0) {
@@ -567,7 +769,7 @@ function renderTasks() {
         label.textContent = task.text;
 
         const deleteButton = document.createElement("button");
-        deleteButton.className = "delete-btn action-btn";
+        deleteButton.className = "delete-btn";
         deleteButton.type = "button";
         deleteButton.textContent = "Delete";
 
@@ -583,19 +785,24 @@ function renderTasks() {
 
     const completed = tasks.filter(task => task.completed).length;
     const total = tasks.length;
-    const percentage = total
-        ? Math.round(completed / total * 100)
-        : 0;
+    const percentage = total ? Math.round(completed / total * 100) : 0;
 
-    taskCount.textContent = `${total} ${total === 1 ? "task" : "tasks"}`;
-    progressText.textContent = `${percentage}% completed`;
-    progressFill.style.width = `${percentage}%`;
+    document.getElementById("taskCount").textContent =
+        `${total} ${total === 1 ? "task" : "tasks"}`;
+
+    document.getElementById("progressText").textContent =
+        `${percentage}% completed`;
+
+    document.getElementById("progressFill").style.width =
+        `${percentage}%`;
 }
 
-addTaskForm.addEventListener("submit", event => {
+document.getElementById("addTaskForm").addEventListener("submit", event => {
     event.preventDefault();
 
-    const text = newTaskInput.value.trim();
+    const input = document.getElementById("newTask");
+    const text = input.value.trim();
+
     if (!text) return;
 
     tasks.push({
@@ -606,8 +813,8 @@ addTaskForm.addEventListener("submit", event => {
 
     saveTasks();
     renderTasks();
-    newTaskInput.value = "";
-    newTaskInput.focus();
+    input.value = "";
+    input.focus();
 });
 
 document.getElementById("clearCompleted").addEventListener("click", () => {
@@ -625,7 +832,737 @@ document.getElementById("clearCompleted").addEventListener("click", () => {
     }
 });
 
+/* GENERAL STORAGE HELPERS */
+function readArray(key) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(value) ? value : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveArray(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+    } catch {
+        alert("Unable to save. Browser storage may be full.");
+        return false;
+    }
+}
+
+function makeId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+
+/* PASSWORD VAULT - AES-GCM ENCRYPTION */
+function getVaultMetadata() {
+    try {
+        return JSON.parse(localStorage.getItem(VAULT_KEY) || "null");
+    } catch {
+        return null;
+    }
+}
+
+function updateVaultDisplay() {
+    const metadata = getVaultMetadata();
+
+    document.getElementById("vaultSetup").classList.toggle("hidden", !!metadata);
+    document.getElementById("vaultUnlock").classList.toggle("hidden", !metadata);
+
+    if (!vaultKey) {
+        document.getElementById("vaultContent").classList.add("hidden");
+        document.getElementById("vaultLocked").textContent =
+            metadata ? "Password vault is locked. Enter your master password." :
+            "Create a master password to start your password vault.";
+    } else {
+        document.getElementById("vaultContent").classList.remove("hidden");
+        document.getElementById("vaultLocked").textContent = "";
+        renderPasswords();
+    }
+}
+
+async function deriveVaultKey(password, salt) {
+    const encoder = new TextEncoder();
+
+    const material = await crypto.subtle.importKey(
+        "raw",
+        encoder.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+    );
+
+    return crypto.subtle.deriveKey(
+        {
+            name: "PBKDF2",
+            salt: salt,
+            iterations: 250000,
+            hash: "SHA-256"
+        },
+        material,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+    );
+}
+
+async function encryptVaultData(data, key) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encoded = new TextEncoder().encode(JSON.stringify(data));
+
+    const encrypted = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv },
+        key,
+        encoded
+    );
+
+    return {
+        iv: Array.from(iv),
+        data: Array.from(new Uint8Array(encrypted))
+    };
+}
+
+async function decryptVaultData(record, key) {
+    const decrypted = await crypto.subtle.decrypt(
+        {
+            name: "AES-GCM",
+            iv: new Uint8Array(record.iv)
+        },
+        key,
+        new Uint8Array(record.data)
+    );
+
+    return JSON.parse(new TextDecoder().decode(decrypted));
+}
+
+async function createVault() {
+    if (!window.crypto || !crypto.subtle) {
+        alert("Secure encryption is unavailable. Open this page using HTTPS or localhost.");
+        return;
+    }
+
+    const password = document.getElementById("masterPassword").value;
+    const confirmPassword = document.getElementById("confirmMasterPassword").value;
+
+    if (password.length < 8) {
+        alert("Master password must contain at least 8 characters.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        alert("Master passwords do not match.");
+        return;
+    }
+
+    if (getVaultMetadata()) {
+        alert("A password vault already exists. Unlock it instead.");
+        return;
+    }
+
+    try {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        vaultKey = await deriveVaultKey(password, salt);
+        passwordRecords = [];
+
+        const encrypted = await encryptVaultData(passwordRecords, vaultKey);
+
+        localStorage.setItem(VAULT_KEY, JSON.stringify({
+            salt: Array.from(salt),
+            encrypted: encrypted
+        }));
+
+        document.getElementById("masterPassword").value = "";
+        document.getElementById("confirmMasterPassword").value = "";
+
+        updateVaultDisplay();
+        alert("Password vault created successfully.");
+    } catch (error) {
+        vaultKey = null;
+        alert("Could not create the password vault.");
+    }
+}
+
+async function unlockVault() {
+    const metadata = getVaultMetadata();
+    const password = document.getElementById("unlockPassword").value;
+
+    if (!metadata) {
+        alert("Create a password vault first.");
+        return;
+    }
+
+    if (!password) {
+        alert("Enter your master password.");
+        return;
+    }
+
+    try {
+        const key = await deriveVaultKey(
+            password,
+            new Uint8Array(metadata.salt)
+        );
+
+        const records = await decryptVaultData(metadata.encrypted, key);
+
+        if (!Array.isArray(records)) {
+            throw new Error("Invalid vault data");
+        }
+
+        vaultKey = key;
+        passwordRecords = records;
+
+        document.getElementById("unlockPassword").value = "";
+        updateVaultDisplay();
+    } catch (error) {
+        vaultKey = null;
+        passwordRecords = [];
+        alert("Incorrect master password or damaged vault data.");
+    }
+}
+
+async function savePasswordVault() {
+    if (!vaultKey) {
+        alert("Unlock your password vault first.");
+        return false;
+    }
+
+    try {
+        const metadata = getVaultMetadata();
+        metadata.encrypted = await encryptVaultData(passwordRecords, vaultKey);
+        localStorage.setItem(VAULT_KEY, JSON.stringify(metadata));
+        return true;
+    } catch (error) {
+        alert("Unable to save encrypted passwords.");
+        return false;
+    }
+}
+
+function lockVault() {
+    vaultKey = null;
+    passwordRecords = [];
+    document.getElementById("passwordList").innerHTML = "";
+    updateVaultDisplay();
+}
+
+document.getElementById("passwordForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!vaultKey) {
+        alert("Unlock your password vault first.");
+        return;
+    }
+
+    const name = document.getElementById("websiteName").value.trim();
+    const username = document.getElementById("websiteUsername").value.trim();
+    const password = document.getElementById("websitePassword").value;
+
+    if (!name || !username || !password) return;
+
+    passwordRecords.push({
+        id: makeId(),
+        name,
+        username,
+        password
+    });
+
+    const saved = await savePasswordVault();
+
+    if (saved) {
+        event.target.reset();
+        renderPasswords();
+    } else {
+        passwordRecords.pop();
+    }
+});
+
+function renderPasswords() {
+    const list = document.getElementById("passwordList");
+    list.innerHTML = "";
+
+    if (!vaultKey) return;
+
+    if (passwordRecords.length === 0) {
+        list.innerHTML = '<div class="empty-small">No passwords saved yet.</div>';
+        return;
+    }
+
+    passwordRecords.forEach(record => {
+        const item = document.createElement("div");
+        item.className = "saved-item";
+
+        const content = document.createElement("div");
+        content.className = "saved-item-content";
+
+        const title = document.createElement("strong");
+        title.textContent = record.name;
+
+        const username = document.createElement("div");
+        username.textContent = "Username: " + record.username;
+
+        const password = document.createElement("div");
+        password.textContent = "Password: ••••••••••";
+
+        const actions = document.createElement("div");
+        actions.className = "saved-actions";
+
+        const reveal = document.createElement("button");
+        reveal.className = "small-btn";
+        reveal.textContent = "Show Password";
+
+        let visible = false;
+
+        reveal.addEventListener("click", () => {
+            visible = !visible;
+            password.textContent = visible
+                ? "Password: " + record.password
+                : "Password: ••••••••••";
+            reveal.textContent = visible ? "Hide Password" : "Show Password";
+        });
+
+        const copy = document.createElement("button");
+        copy.className = "small-btn";
+        copy.textContent = "Copy Password";
+
+        copy.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(record.password);
+                alert("Password copied.");
+            } catch {
+                alert("Clipboard access is unavailable in this browser.");
+            }
+        });
+
+        const remove = document.createElement("button");
+        remove.className = "small-btn danger-btn";
+        remove.textContent = "Delete";
+
+        remove.addEventListener("click", async () => {
+            if (!confirm("Delete this saved password?")) return;
+
+            const oldRecords = [...passwordRecords];
+            passwordRecords = passwordRecords.filter(r => r.id !== record.id);
+
+            if (await savePasswordVault()) {
+                renderPasswords();
+            } else {
+                passwordRecords = oldRecords;
+            }
+        });
+
+        content.append(title, username, password);
+        actions.append(reveal, copy, remove);
+        item.append(content, actions);
+        list.appendChild(item);
+    });
+}
+
+/* CONTACT SAVER */
+document.getElementById("contactForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = document.getElementById("contactName").value.trim();
+    const mobile = document.getElementById("contactMobile").value.trim();
+
+    if (!name || !mobile) return;
+
+    const contacts = readArray(CONTACTS_KEY);
+
+    contacts.push({
+        id: makeId(),
+        name,
+        mobile
+    });
+
+    if (saveArray(CONTACTS_KEY, contacts)) {
+        event.target.reset();
+        renderContacts();
+    }
+});
+
+function renderContacts() {
+    const list = document.getElementById("contactList");
+    const contacts = readArray(CONTACTS_KEY);
+    list.innerHTML = "";
+
+    if (!contacts.length) {
+        list.innerHTML = '<div class="empty-small">No contacts saved yet.</div>';
+        return;
+    }
+
+    contacts.forEach(contact => {
+        const item = document.createElement("div");
+        item.className = "saved-item";
+
+        const content = document.createElement("div");
+        content.className = "saved-item-content";
+
+        const name = document.createElement("strong");
+        name.textContent = contact.name;
+
+        const mobile = document.createElement("div");
+        mobile.textContent = contact.mobile;
+
+        const remove = document.createElement("button");
+        remove.className = "small-btn danger-btn";
+        remove.textContent = "Delete";
+
+        remove.addEventListener("click", () => {
+            if (!confirm("Delete this contact?")) return;
+
+            saveArray(
+                CONTACTS_KEY,
+                readArray(CONTACTS_KEY).filter(c => c.id !== contact.id)
+            );
+
+            renderContacts();
+        });
+
+        content.append(name, mobile);
+        item.append(content, remove);
+        list.appendChild(item);
+    });
+}
+
+/* LINK SAVER */
+document.getElementById("linkForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const title = document.getElementById("linkTitle").value.trim();
+    const url = document.getElementById("linkAddress").value.trim();
+
+    if (!title || !url) return;
+
+    const links = readArray(LINKS_KEY);
+
+    links.push({
+        id: makeId(),
+        title,
+        url
+    });
+
+    if (saveArray(LINKS_KEY, links)) {
+        event.target.reset();
+        renderLinks();
+    }
+});
+
+function renderLinks() {
+    const list = document.getElementById("linkList");
+    const links = readArray(LINKS_KEY);
+    list.innerHTML = "";
+
+    if (!links.length) {
+        list.innerHTML = '<div class="empty-small">No links saved yet.</div>';
+        return;
+    }
+
+    links.forEach(link => {
+        const item = document.createElement("div");
+        item.className = "saved-item";
+
+        const content = document.createElement("div");
+        content.className = "saved-item-content";
+
+        const title = document.createElement("strong");
+        title.textContent = link.title;
+
+        const address = document.createElement("div");
+        address.textContent = link.url;
+
+        const actions = document.createElement("div");
+        actions.className = "saved-actions";
+
+        const open = document.createElement("button");
+        open.className = "small-btn";
+        open.textContent = "Open";
+
+        open.addEventListener("click", () => {
+            const newTab = window.open(link.url, "_blank", "noopener,noreferrer");
+            if (!newTab) alert("Allow pop-ups to open this link.");
+        });
+
+        const remove = document.createElement("button");
+        remove.className = "small-btn danger-btn";
+        remove.textContent = "Delete";
+
+        remove.addEventListener("click", () => {
+            if (!confirm("Delete this link?")) return;
+
+            saveArray(
+                LINKS_KEY,
+                readArray(LINKS_KEY).filter(l => l.id !== link.id)
+            );
+
+            renderLinks();
+        });
+
+        content.append(title, address);
+        actions.append(open, remove);
+        item.append(content, actions);
+        list.appendChild(item);
+    });
+}
+
+/* DOCUMENT STORAGE USING INDEXEDDB */
+const DB_NAME = "PurpleTasksDocumentDB";
+const DB_VERSION = 1;
+const FILE_STORE = "documents";
+
+function openFileDatabase() {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = event => {
+            const db = event.target.result;
+
+            if (!db.objectStoreNames.contains(FILE_STORE)) {
+                db.createObjectStore(FILE_STORE, { keyPath: "id" });
+            }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+async function saveFileRecord(record) {
+    const db = await openFileDatabase();
+
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(FILE_STORE, "readwrite");
+        transaction.objectStore(FILE_STORE).put(record);
+
+        transaction.oncomplete = () => {
+            db.close();
+            resolve(true);
+        };
+
+        transaction.onerror = () => {
+            db.close();
+            reject(transaction.error);
+        };
+    });
+}
+
+async function getAllFiles() {
+    const db = await openFileDatabase();
+
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(FILE_STORE, "readonly");
+        const request = transaction.objectStore(FILE_STORE).getAll();
+
+        request.onsuccess = () => {
+            const records = request.result || [];
+            db.close();
+            resolve(records);
+        };
+
+        request.onerror = () => {
+            db.close();
+            reject(request.error);
+        };
+    });
+}
+
+async function getFileById(id) {
+    const db = await openFileDatabase();
+
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(FILE_STORE, "readonly");
+        const request = transaction.objectStore(FILE_STORE).get(id);
+
+        request.onsuccess = () => {
+            const record = request.result;
+            db.close();
+            resolve(record);
+        };
+
+        request.onerror = () => {
+            db.close();
+            reject(request.error);
+        };
+    });
+}
+
+async function deleteFileRecord(id) {
+    const db = await openFileDatabase();
+
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(FILE_STORE, "readwrite");
+        transaction.objectStore(FILE_STORE).delete(id);
+
+        transaction.oncomplete = () => {
+            db.close();
+            resolve(true);
+        };
+
+        transaction.onerror = () => {
+            db.close();
+            reject(transaction.error);
+        };
+    });
+}
+
+document.getElementById("fileForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const fileInput = document.getElementById("fileInput");
+    const titleInput = document.getElementById("fileTitle");
+    const status = document.getElementById("fileStatus");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Choose a document first.");
+        return;
+    }
+
+    status.textContent = "Saving document...";
+
+    try {
+        await saveFileRecord({
+            id: makeId(),
+            title: titleInput.value.trim() || file.name,
+            fileName: file.name,
+            fileType: file.type || "application/octet-stream",
+            size: file.size,
+            savedAt: new Date().toISOString(),
+            blob: file
+        });
+
+        event.target.reset();
+        status.textContent = "Document saved successfully.";
+        renderFiles();
+    } catch (error) {
+        status.textContent = "Could not save the document. Browser storage may be full.";
+    }
+});
+
+async function renderFiles() {
+    const list = document.getElementById("fileList");
+    list.innerHTML = "";
+
+    try {
+        const files = await getAllFiles();
+
+        if (!files.length) {
+            list.innerHTML = '<div class="empty-small">No documents saved yet.</div>';
+            return;
+        }
+
+        files.forEach(file => {
+            const item = document.createElement("div");
+            item.className = "saved-item";
+
+            const content = document.createElement("div");
+            content.className = "saved-item-content";
+
+            const title = document.createElement("strong");
+            title.textContent = file.title;
+
+            const details = document.createElement("div");
+            details.textContent =
+                file.fileName + " • " + formatFileSize(file.size);
+
+            const actions = document.createElement("div");
+            actions.className = "saved-actions";
+
+            const open = document.createElement("button");
+            open.className = "small-btn";
+            open.textContent = "Open";
+
+            open.addEventListener("click", () => openSavedFile(file.id));
+
+            const download = document.createElement("button");
+            download.className = "small-btn";
+            download.textContent = "Download";
+
+            download.addEventListener("click", () => downloadSavedFile(file.id));
+
+            const remove = document.createElement("button");
+            remove.className = "small-btn danger-btn";
+            remove.textContent = "Delete";
+
+            remove.addEventListener("click", async () => {
+                if (!confirm("Permanently delete this saved document?")) return;
+
+                try {
+                    await deleteFileRecord(file.id);
+                    renderFiles();
+                } catch {
+                    alert("Unable to delete this document.");
+                }
+            });
+
+            content.append(title, details);
+            actions.append(open, download, remove);
+            item.append(content, actions);
+            list.appendChild(item);
+        });
+    } catch (error) {
+        list.innerHTML = '<div class="empty-small">Unable to load saved documents.</div>';
+    }
+}
+
+async function openSavedFile(id) {
+    try {
+        const record = await getFileById(id);
+        if (!record) {
+            alert("Document not found.");
+            return;
+        }
+
+        const url = URL.createObjectURL(record.blob);
+        const tab = window.open(url, "_blank");
+
+        if (!tab) {
+            URL.revokeObjectURL(url);
+            alert("Allow pop-ups to open this document.");
+            return;
+        }
+
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch {
+        alert("Unable to open this document.");
+    }
+}
+
+async function downloadSavedFile(id) {
+    try {
+        const record = await getFileById(id);
+        if (!record) {
+            alert("Document not found.");
+            return;
+        }
+
+        const url = URL.createObjectURL(record.blob);
+        const anchor = document.createElement("a");
+
+        anchor.href = url;
+        anchor.download = record.fileName;
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch {
+        alert("Unable to download this document.");
+    }
+}
+
+function formatFileSize(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+}
+
+/* INITIAL DISPLAY */
 renderTasks();
+updateVaultDisplay();
+renderContacts();
+renderLinks();
+renderFiles();
 </script>
 
 </body>
