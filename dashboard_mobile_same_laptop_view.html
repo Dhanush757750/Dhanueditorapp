@@ -415,89 +415,22 @@ updateDateTime();
 setInterval(updateDateTime, 1000);
 
 
-/* INCOME PASSWORD SECURITY */
+/* INCOME PASSWORD SECURITY
+   Set one shared password below. It works on every device because it
+   is stored in this page's code, not in each device's localStorage.
+   NOTE: GitHub Pages is public; this is convenience protection only.
+*/
 
-async function hashIncomePassword(password) {
+const SHARED_INCOME_PASSWORD = "CHANGE_THIS_TO_YOUR_NEW_PASSWORD";
 
-    const data = new TextEncoder().encode(
-        "INCOME_SECURITY_2026_" + password
-    );
-
-    const hash = await crypto.subtle.digest(
-        "SHA-256",
-        data
-    );
-
-    return Array.from(new Uint8Array(hash))
-        .map(byte => byte.toString(16).padStart(2, "0"))
-        .join("");
-}
-
-async function openIncome(event) {
-
+function openIncome(event) {
     event.preventDefault();
-
-    const savedPassword =
-        localStorage.getItem("incomePasswordHash");
-
-    // FIRST TIME PASSWORD SETUP
-
-    if (!savedPassword) {
-
-        const newPassword = prompt(
-            "Create a password for your Income page:"
-        );
-
-        if (!newPassword) return;
-
-        if (newPassword.length < 6) {
-            alert("Password must contain at least 6 characters.");
-            return;
-        }
-
-        const confirmPassword = prompt(
-            "Confirm your password:"
-        );
-
-        if (newPassword !== confirmPassword) {
-            alert("Passwords do not match!");
-            return;
-        }
-
-        const passwordHash =
-            await hashIncomePassword(newPassword);
-
-        localStorage.setItem(
-            "incomePasswordHash",
-            passwordHash
-        );
-
-        alert("Income password created successfully!");
-
+    const enteredPassword = prompt("🔒 Enter your Income password:");
+    if (enteredPassword === null) return;
+    if (enteredPassword === SHARED_INCOME_PASSWORD) {
         window.location.href = "income.html";
-
-        return;
-    }
-
-    // PASSWORD VERIFICATION
-
-    const enteredPassword = prompt(
-        "🔒 Enter your Income password:"
-    );
-
-    if (!enteredPassword) return;
-
-    const enteredHash =
-        await hashIncomePassword(enteredPassword);
-
-    if (enteredHash === savedPassword) {
-
-        window.location.href = "income.html";
-
     } else {
-
         alert("Incorrect password! Access denied.");
-
     }
 }
 
