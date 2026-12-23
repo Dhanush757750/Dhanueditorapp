@@ -56,8 +56,41 @@ amounts.forEach((amount,index)=>{const lab=document.createElement('label');lab.c
 total.textContent='Selected: '+money(paid)+' ('+checkedCount+' boxes)';if(type==='clients')clientSum+=paid;else editorSum+=paid;top.append(name,total);personBox.append(top,checks);panel.append(personBox)});columns.append(panel)});card.append(columns);$('dailyRows').append(card)}
 $('earned').textContent=money(earned);$('clientTotal').textContent=money(clientSum);$('editorTotal').textContent=money(editorSum)}
 function collectMonthly(type,amounts){const [y,m]=monthKey().split('-').map(Number),days=new Date(y,m,0).getDate();return people[type].map(person=>{let total=0,count=0,activeDays=0;for(let day=1;day<=days;day++){const date=dateKey(day),data=readDay(date),raw=data[type]?.[person.id]||[],checks=Array.isArray(raw)?raw:(raw.amountChecks||[]);let dayTotal=0;checks.forEach((checked,i)=>{if(checked&&amounts[i]!=null){total+=amounts[i];count++;dayTotal+=amounts[i]}});if(dayTotal)activeDays++}return{person,total,count,activeDays,settled:isSettled(monthKey(),type,person.id)}})}
+function downloadPersonTransactions(type, person, amounts){
+  const [y,m]=monthKey().split('-').map(Number);
+  const days=new Date(y,m,0).getDate();
+  const rows=[['Date','Name','Type','Transaction amount (INR)','Payment status']];
+  for(let day=1;day<=days;day++){
+    const date=dateKey(day),data=readDay(date);
+    const raw=data[type]?.[person.id]||[];
+    const checks=Array.isArray(raw)?raw:(raw.amountChecks||[]);
+    checks.forEach((checked,index)=>{
+      if(checked && amounts[index]!=null){
+        const d=new Date(y,m-1,day);
+        rows.push([d.toLocaleDateString('en-IN'),person.name,type==='clients'?'Client':'Editor',amounts[index],isSettled(monthKey(),type,person.id)?'Settled':'Pending']);
+      }
+    });
+  }
+  if(rows.length===1){
+    alert('No checked transactions found for '+person.name+' in this month.');
+    return;
+  }
+  const csv=rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=(person.name.replace(/[^a-z0-9_-]+/gi,'_')||'person')+'_transactions_'+monthKey()+'.csv';
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
 function renderPayments(){if(!monthKey())return;paymentPicker.value=monthKey();const clients=collectMonthly('clients',CLIENT_AMOUNTS),editors=collectMonthly('editors',EDITOR_AMOUNTS);let clientTotal=clients.reduce((s,x)=>s+x.total,0),editorTotal=editors.reduce((s,x)=>s+x.total,0),pending=[...clients,...editors].reduce((s,x)=>s+(x.settled?0:x.total),0);$('payClientTotal').textContent=money(clientTotal);$('payEditorTotal').textContent=money(editorTotal);$('payPendingTotal').textContent=money(pending);
-[['clientPaymentList',clients,'Client'],['editorPaymentList',editors,'Editor']].forEach(([target,items,type])=>{const root=$(target);root.innerHTML='';if(!items.length){root.innerHTML='<p class="empty">No '+type.toLowerCase()+' added yet.</p>';return}items.forEach(item=>{const card=document.createElement('div');card.className='settlement-card';const head=document.createElement('div');head.className='settlement-head';const name=document.createElement('b');name.textContent=item.person.name;const status=document.createElement('strong');status.className=item.settled?'settled':'unsettled';status.textContent=item.settled?'Payment Settled':'Not Settled';head.append(name,status);const amount=document.createElement('div');amount.className='settlement-amount';amount.textContent=money(item.total);const meta=document.createElement('div');meta.className='settlement-meta';meta.textContent=item.count+' amount boxes checked across '+item.activeDays+' day(s) in this month.';const label=document.createElement('label');label.className='settle-check';const cb=document.createElement('input');cb.type='checkbox';cb.checked=item.settled;cb.onchange=()=>{setSettled(monthKey(),type.toLowerCase()+'s',item.person.id,cb.checked);renderPayments()};label.append(cb,document.createTextNode('Payment settled'));card.append(head,amount,meta,label);root.append(card)})})}
+[['clientPaymentList',clients,'Client'],['editorPaymentList',editors,'Editor']].forEach(([target,items,type])=>{const root=$(target);root.innerHTML='';if(!items.length){root.innerHTML='<p class="empty">No '+type.toLowerCase()+' added yet.</p>';return}items.forEach(item=>{const card=document.createElement('div');card.className='settlement-card';const head=document.createElement('div');head.className='settlement-head';const name=document.createElement('b');name.textContent=item.person.name;const status=document.createElement('strong');status.className=item.settled?'settled':'unsettled';status.textContent=item.settled?'Payment Settled':'Not Settled';head.append(name,status);const amount=document.createElement('div');amount.className='settlement-amount';amount.textContent=money(item.total);const meta=document.createElement('div');meta.className='settlement-meta';meta.textContent=item.count+' amount boxes checked across '+item.activeDays+' day(s) in this month.';const label=document.createElement('label');label.className='settle-check';const cb=document.createElement('input');cb.type='checkbox';cb.checked=item.settled;cb.onchange=()=>{setSettled(monthKey(),type.toLowerCase()+'s',item.person.id,cb.checked);renderPayments()};label.append(cb,document.createTextNode('Payment settled'));
+const download=document.createElement('button');
+download.className='btn';
+download.type='button';
+download.textContent='⬇ Download transactions';
+download.onclick=()=>downloadPersonTransactions(type.toLowerCase()+'s',item.person,type==='Client'?CLIENT_AMOUNTS:EDITOR_AMOUNTS);
+card.append(head,amount,meta,label,download);root.append(card)})})}
 function showPayments(){picker.value=monthKey();$('mainPage').classList.add('hidden');$('paymentsPage').classList.add('active');renderPayments();window.scrollTo(0,0)}
 function showMain(){$('paymentsPage').classList.remove('active');$('mainPage').classList.remove('hidden');picker.value=paymentPicker.value||monthKey();render();window.scrollTo(0,0)}
 function addPerson(type,inputId){const input=$(inputId),name=input.value.trim();if(!name){alert('Enter a name first.');return}people[type].push({id:type+'_'+Date.now()+'_'+Math.random().toString(16).slice(2),name});put(namesKey,people);input.value='';render()}
