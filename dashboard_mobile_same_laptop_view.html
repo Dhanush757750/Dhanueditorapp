@@ -289,8 +289,10 @@ body {
         <span>Income</span>
     </a>
 
-    <a href="task.html" class="menu-item">
-        <span class="menu-icon">⚠️</span>
+    <!-- PASSWORD PROTECTED TASKS -->
+
+    <a href="task.html" class="menu-item" onclick="openTasks(event)">
+        <span class="menu-icon">🔒</span>
         <span>Tasks</span>
     </a>
 
@@ -325,8 +327,6 @@ body {
 
         <div class="site-category">SITES</div>
 
-        <!-- LMS AI -->
-
         <a href="https://lms2.ai.saveetha.in/login/index.php"
            target="_blank"
            rel="noopener noreferrer"
@@ -336,11 +336,8 @@ body {
                  alt="SEC Moodle Logo"
                  onerror="this.src='https://moodle.org/favicon.ico'">
 
-            <span>LMS.AI </span>
-
+            <span>LMS.AI</span>
         </a>
-
-        <!-- LMS CSE -->
 
         <a href="https://lms2.cse.saveetha.in/"
            target="_blank"
@@ -352,96 +349,87 @@ body {
                  onerror="this.src='https://moodle.org/favicon.ico'">
 
             <span>LMS.CSE</span>
-
         </a>
+
         <a href="http://training.saveetha.in/"
            target="_blank"
            rel="noopener noreferrer"
            class="site-card">
 
             <img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg"
-                 alt="SEC Moodle Logo"
+                 alt="Training Logo"
                  onerror="this.src='https://moodle.org/favicon.ico'">
 
             <span>TRAINING</span>
-
         </a>
-         <a href="https://learner.saveetha.in/academics/people_schedule/"
+
+        <a href="https://learner.saveetha.in/academics/people_schedule/"
            target="_blank"
            rel="noopener noreferrer"
            class="site-card">
 
             <img src="https://learner.saveetha.in/static/images/sec_logo_small.png"
-                 alt="SEC Moodle Logo"
+                 alt="SEC Logo"
                  onerror="this.src='https://moodle.org/favicon.ico'">
 
             <span>LEARNERS</span>
-
         </a>
-            <a href="https://training2.saveetha.in/login/index.php"
+
+        <a href="https://training2.saveetha.in/login/index.php"
            target="_blank"
            rel="noopener noreferrer"
            class="site-card">
 
             <img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg"
-                 alt="SEC Moodle Logo"
+                 alt="Training Logo"
                  onerror="this.src='https://moodle.org/favicon.ico'">
 
             <span>TRAINING2</span>
-
         </a>
-
-
-
-        <!-- YOUTUBE -->
 
         <a href="https://www.youtube.com"
            target="_blank"
            rel="noopener noreferrer"
            class="site-card">
 
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/YouTube_full-color_icon_(2024).svg" alt="YouTube">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/YouTube_full-color_icon_(2024).svg"
+                 alt="YouTube">
+
             <span>YouTube</span>
-
         </a>
-
-        <!-- CHATGPT -->
 
         <a href="https://chatgpt.com"
            target="_blank"
            rel="noopener noreferrer"
            class="site-card">
 
-            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="ChatGPT">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg"
+                 alt="ChatGPT">
+
             <span>ChatGPT</span>
-
         </a>
-
-        <!-- GOOGLE DRIVE -->
 
         <a href="https://drive.google.com"
            target="_blank"
            rel="noopener noreferrer"
            class="site-card">
 
-            <img src="https://www.gstatic.com/images/branding/product/2x/drive_2020q4_48dp.png" alt="Google Drive">
+            <img src="https://www.gstatic.com/images/branding/product/2x/drive_2020q4_48dp.png"
+                 alt="Google Drive">
+
             <span>Google Drive</span>
-
         </a>
-
-        <!-- GMAIL -->
 
         <a href="https://mail.google.com"
            target="_blank"
            rel="noopener noreferrer"
            class="site-card">
 
-            <img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico" alt="Gmail">
+            <img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico"
+                 alt="Gmail">
+
             <span>Gmail</span>
-
         </a>
-
-    
 
     </div>
 
@@ -482,6 +470,96 @@ function updateDateTime() {
 
 updateDateTime();
 setInterval(updateDateTime, 1000);
+
+
+/* TASK PASSWORD SECURITY */
+
+async function hashTaskPassword(password) {
+
+    const data = new TextEncoder().encode(
+        "TASK_SECURITY_2026_" + password
+    );
+
+    const hash = await crypto.subtle.digest(
+        "SHA-256",
+        data
+    );
+
+    return Array.from(new Uint8Array(hash))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+
+async function openTasks(event) {
+
+    event.preventDefault();
+
+    const savedPassword =
+        localStorage.getItem("taskPasswordHash");
+
+    // FIRST TIME PASSWORD SETUP
+
+    if (!savedPassword) {
+
+        const newPassword = prompt(
+            "Create a password to protect your Tasks page:"
+        );
+
+        if (!newPassword) return;
+
+        if (newPassword.length < 6) {
+
+            alert("Password must contain at least 6 characters.");
+            return;
+        }
+
+        const confirmPassword = prompt(
+            "Confirm your password:"
+        );
+
+        if (newPassword !== confirmPassword) {
+
+            alert("Passwords do not match!");
+            return;
+        }
+
+        const passwordHash =
+            await hashTaskPassword(newPassword);
+
+        localStorage.setItem(
+            "taskPasswordHash",
+            passwordHash
+        );
+
+        alert("Tasks password created successfully!");
+
+        window.location.href = "task.html";
+
+        return;
+    }
+
+    // PASSWORD VERIFICATION
+
+    const enteredPassword = prompt(
+        "🔒 Enter your Tasks password:"
+    );
+
+    if (!enteredPassword) return;
+
+    const enteredHash =
+        await hashTaskPassword(enteredPassword);
+
+    if (enteredHash === savedPassword) {
+
+        window.location.href = "task.html";
+
+    } else {
+
+        alert("Incorrect password! Access denied.");
+
+    }
+}
 
 
 /* OPEN SITES PAGE */
