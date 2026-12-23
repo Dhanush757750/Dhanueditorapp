@@ -113,29 +113,6 @@ body {
     font-size: 18px;
 }
 
-/* GENERAL PAGES */
-
-.page {
-    display: none;
-    width: 500px;
-    max-width: 100%;
-    background: white;
-    padding: 30px;
-    border-radius: 17px;
-    box-shadow: 0 18px 35px rgba(0,0,0,0.22);
-}
-
-.page h1 {
-    color: #4f46e5;
-    margin-bottom: 20px;
-}
-
-.page p {
-    color: #444;
-    line-height: 1.8;
-    margin-bottom: 10px;
-}
-
 /* SITES PAGE */
 
 .sites-page {
@@ -284,15 +261,17 @@ body {
         <span>Home</span>
     </a>
 
-    <a href="income.html" class="menu-item">
-        <span class="menu-icon">👤</span>
+    <!-- PASSWORD PROTECTED INCOME -->
+
+    <a href="income.html" class="menu-item" onclick="openIncome(event)">
+        <span class="menu-icon">🔒</span>
         <span>Income</span>
     </a>
 
-    <!-- PASSWORD PROTECTED TASKS -->
+    <!-- TASKS WITHOUT PASSWORD -->
 
-    <a href="task.html" class="menu-item" onclick="openTasks(event)">
-        <span class="menu-icon">🔒</span>
+    <a href="task.html" class="menu-item">
+        <span class="menu-icon">📋</span>
         <span>Tasks</span>
     </a>
 
@@ -328,106 +307,70 @@ body {
         <div class="site-category">SITES</div>
 
         <a href="https://lms2.ai.saveetha.in/login/index.php"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="site-card">
-
+           target="_blank" rel="noopener noreferrer" class="site-card">
             <img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg"
                  alt="SEC Moodle Logo"
                  onerror="this.src='https://moodle.org/favicon.ico'">
-
             <span>LMS.AI</span>
         </a>
 
         <a href="https://lms2.cse.saveetha.in/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="site-card">
-
+           target="_blank" rel="noopener noreferrer" class="site-card">
             <img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg"
                  alt="SEC Moodle Logo"
                  onerror="this.src='https://moodle.org/favicon.ico'">
-
             <span>LMS.CSE</span>
         </a>
 
         <a href="http://training.saveetha.in/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="site-card">
-
+           target="_blank" rel="noopener noreferrer" class="site-card">
             <img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg"
                  alt="Training Logo"
                  onerror="this.src='https://moodle.org/favicon.ico'">
-
             <span>TRAINING</span>
         </a>
 
         <a href="https://learner.saveetha.in/academics/people_schedule/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="site-card">
-
+           target="_blank" rel="noopener noreferrer" class="site-card">
             <img src="https://learner.saveetha.in/static/images/sec_logo_small.png"
                  alt="SEC Logo"
                  onerror="this.src='https://moodle.org/favicon.ico'">
-
             <span>LEARNERS</span>
         </a>
 
         <a href="https://training2.saveetha.in/login/index.php"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="site-card">
-
+           target="_blank" rel="noopener noreferrer" class="site-card">
             <img src="https://moodle.org/theme/moodleorg/pix/moodle_logo_small.svg"
                  alt="Training Logo"
                  onerror="this.src='https://moodle.org/favicon.ico'">
-
             <span>TRAINING2</span>
         </a>
 
         <a href="https://www.youtube.com"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="site-card">
-
+           target="_blank" rel="noopener noreferrer" class="site-card">
             <img src="https://commons.wikimedia.org/wiki/Special:FilePath/YouTube_full-color_icon_(2024).svg"
                  alt="YouTube">
-
             <span>YouTube</span>
         </a>
 
         <a href="https://chatgpt.com"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="site-card">
-
+           target="_blank" rel="noopener noreferrer" class="site-card">
             <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg"
                  alt="ChatGPT">
-
             <span>ChatGPT</span>
         </a>
 
         <a href="https://drive.google.com"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="site-card">
-
+           target="_blank" rel="noopener noreferrer" class="site-card">
             <img src="https://www.gstatic.com/images/branding/product/2x/drive_2020q4_48dp.png"
                  alt="Google Drive">
-
             <span>Google Drive</span>
         </a>
 
         <a href="https://mail.google.com"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="site-card">
-
+           target="_blank" rel="noopener noreferrer" class="site-card">
             <img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico"
                  alt="Gmail">
-
             <span>Gmail</span>
         </a>
 
@@ -472,12 +415,12 @@ updateDateTime();
 setInterval(updateDateTime, 1000);
 
 
-/* TASK PASSWORD SECURITY */
+/* INCOME PASSWORD SECURITY */
 
-async function hashTaskPassword(password) {
+async function hashIncomePassword(password) {
 
     const data = new TextEncoder().encode(
-        "TASK_SECURITY_2026_" + password
+        "INCOME_SECURITY_2026_" + password
     );
 
     const hash = await crypto.subtle.digest(
@@ -490,26 +433,24 @@ async function hashTaskPassword(password) {
         .join("");
 }
 
-
-async function openTasks(event) {
+async function openIncome(event) {
 
     event.preventDefault();
 
     const savedPassword =
-        localStorage.getItem("taskPasswordHash");
+        localStorage.getItem("incomePasswordHash");
 
     // FIRST TIME PASSWORD SETUP
 
     if (!savedPassword) {
 
         const newPassword = prompt(
-            "Create a password to protect your Tasks page:"
+            "Create a password for your Income page:"
         );
 
         if (!newPassword) return;
 
         if (newPassword.length < 6) {
-
             alert("Password must contain at least 6 characters.");
             return;
         }
@@ -519,20 +460,19 @@ async function openTasks(event) {
         );
 
         if (newPassword !== confirmPassword) {
-
             alert("Passwords do not match!");
             return;
         }
 
         const passwordHash =
-            await hashTaskPassword(newPassword);
+            await hashIncomePassword(newPassword);
 
         localStorage.setItem(
-            "taskPasswordHash",
+            "incomePasswordHash",
             passwordHash
         );
 
-        alert("Tasks password created successfully!");
+        alert("Income password created successfully!");
 
         window.location.href = "income.html";
 
@@ -542,13 +482,13 @@ async function openTasks(event) {
     // PASSWORD VERIFICATION
 
     const enteredPassword = prompt(
-        "🔒 Enter your Tasks password:"
+        "🔒 Enter your Income password:"
     );
 
     if (!enteredPassword) return;
 
     const enteredHash =
-        await hashTaskPassword(enteredPassword);
+        await hashIncomePassword(enteredPassword);
 
     if (enteredHash === savedPassword) {
 
@@ -570,10 +510,6 @@ function showSites(event) {
 
     document.getElementById("menu").style.display = "none";
 
-    document.querySelectorAll(".page").forEach(function(page) {
-        page.style.display = "none";
-    });
-
     document.getElementById("sites").style.display = "block";
 }
 
@@ -581,10 +517,6 @@ function showSites(event) {
 /* BACK TO MENU */
 
 function goBack() {
-
-    document.querySelectorAll(".page").forEach(function(page) {
-        page.style.display = "none";
-    });
 
     document.getElementById("sites").style.display = "none";
 
